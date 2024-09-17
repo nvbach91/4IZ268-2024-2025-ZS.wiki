@@ -41,7 +41,7 @@ Materiály viz menu vpravo
   - https://github.com/nvbach91/4IZ268-2024-2025-ZS/wiki/P-Pokyny-SP1
 - Projekt 2 - HTML + CSS + JS - Aplikace
   - https://github.com/nvbach91/4IZ268-2024-2025-ZS/wiki/P-Pokyny-SP2
-- Body budou doplněny do InSISu až nakonci semestru - průběžně lze body najít v rámci docházky https://dev.gotake.cz/link/
+- Body budou doplněny do InSISu až nakonci semestru - průběžně lze body najít v rámci docházky
 
 ## Základní nástroje pro vývoj webových stránek a aplikací
 - Webové prohlížeče
