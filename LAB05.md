@@ -1,152 +1,250 @@
-# Tvorba webových stránek
+# Vývoj webových aplikací - JavaScript
 - https://4iz268.github.io/cviceni/
 
-## CSS transition, transform, filter
-![image](https://user-images.githubusercontent.com/20724910/67058638-f1a2c000-f155-11e9-9e18-f63b84c6a91b.png)
-
-- vyzkoušejte vlastnost `transition`
-  - změňte barvu pozadí tlačítka z modré na zelenou při najetí myši
-
-## CSS animation
-![image](https://user-images.githubusercontent.com/20724910/67077447-955c9200-f18f-11e9-878e-cb30e528612f.png)
-
-## CSS spinner
-- vytvořte jednoduchý spinner pomocí CSS `animation`
-  - ukázka https://jsfiddle.net/we6n3bh8/
+## Formulář: form, input, button
+- https://www.w3schools.com/html/html_forms_attributes.asp
+- https://www.w3schools.com/html/html_form_elements.asp
+- https://www.w3schools.com/html/html_form_input_types.asp
 ```html
-<div class="spinner"><div>
-```
-```css
-* { 
-  box-sizing: border-box; 
-}
-body { 
-  font-family: sans-serif; 
-}
-.spinner {
-  border-radius: 50%;
-  width: 200px;
-  height: 200px;
-  margin: 0 auto;
-  border: 30px solid transparent;
-  border-top-color: firebrick;
-  border-bottom-color: firebrick;
-  animation: spinning 2s linear infinite;
-  transition: border-color 0.5s ease;
-}
-.spinner:hover {
-  border-top-color: cadetblue;
-  border-bottom-color: cadetblue;
-}
-@keyframes spinning {
-  from { 
-    transform: rotate(0deg); 
-  }
-  to { 
-    transform: rotate(360deg); 
-  }
-}
+<form id="registration-form">
+  <div class="form-row">
+    <label>E-mail</label>
+    <input type="email" name="email" placeholder="Your email">
+  </div>
+  <div class="form-row">
+    <label>E-mail</label>
+    <input type="password" name="password" placeholder="Your password">
+  </div>
+  <button class="submit-button">Submit</button>
+</form>
 ```
 
-## CSS flexbox layout
-- Tutoriál https://css-tricks.com/snippets/css/a-guide-to-flexbox/
+## JavaScript - úvod
+- programovací jazyk, který může být spuštěn přímo v browseru (tip: také na serveru)
+- dynamicky typovaný = typ proměnné se může měnit a vyhodnocuje se za běhu (protiklad je staticky typovaný jazyk, např. Java)
+- 100% podpora v moderních prohlížečích
+- pomocí JS lze:
+  - dynamicky manipulovat s HTML elementy, atributy, texty, apod., 
+  - ovládat některé funkcionality prohlížeče,
+  - volat HTTP požadavky pro získávání dat ze serveru, ...
+- verze JS: ECMASCript 6 (2015) -  http://www.ecma-international.org/publications/files/ECMA-ST/Ecma-262.pdf
+- compatibility table: https://kangax.github.io/compat-table/es6/
+- ECMAScript 6 features: http://es6-features.org/
+- JavaScript není Java. Nenechte se zmást tím názvem. Většina syntaxí a konvence psaní kódu není stejná. 
+- budeme se učit:
+  - syntax, data types, variables
+  - strings, arrays, objects, methods
+  - loops, conditionals, functions
+  - DOM, Events, Form validation
+  - Browser API, AJAX...
 
-![image](https://user-images.githubusercontent.com/20724910/67407504-e1f10480-f5b7-11e9-91dd-1d6acdaede3a.png)
+## JavaScript v prohlížeči - jak ho použít
+- v konzoli - hlavně pro manuální testování přes výstupy a ladění chyb
+- vkládáním skriptu do HTML - tím se skript spustí při načtení stránky
+- způsoby
+  - `inline` - do určitých atributů, např. `onclick="..."` - **není povoleno ve studentských pracích**
+  - `head` - do tagu `<script>` v headu - **není povoleno ve studentských pracích**
+  - `body` - do tagu `<script>` v body - **není povoleno ve studentských pracích**
+  - `external` - odkaz na JS soubor pomocí tagu `<script src="...">`, který se dává na konci tagu `<body>`
+- příklad:
+```js
+// soubor ./js/main.js  <-- tenhle řádek je komentář
+console.log('Ahoj světe');                               // vypsat Ahoj světe na konzoli
 
-- vytvořme si následující layouty pomocí flexbox
+/* příklad manipulace s elementem na stránce */
+const headingElement = document.querySelector('h1');     // vybrat existující element ze stránky a uložit do proměnné
+const newText = 'barrack obama rulez';                   // vytvořit text a uložit do proměnné
+headingElement.innerText = newText;                      // vytvořený text zobrazit v elementu
 
-- Řešení: https://jsfiddle.net/mgqo3yt6/
+/* příklad vytvoření elementu s funkcí */
+const sayHello = () => {                                 // definovat funkci a uložit do proměnné
+  console.log('Hello');
+};
+const buttonSayHello = document.createElement('button'); // vytvořit element button a uložit do proměnné
+buttonSayHello.innerText = 'Say Hello';                  // nastavit text v elementu button
+buttonSayHello.addEventListener('click', sayHello);      // nastavit událost click, která spustí funkci sayHello
 
-![image](https://user-images.githubusercontent.com/20724910/67531038-4f3c8c80-f6c1-11e9-9ae3-5725e1f1da3c.png)
-
-- Řešení: https://jsfiddle.net/tu8c4xLk/
-
-![image](https://user-images.githubusercontent.com/20724910/67530752-66c74580-f6c0-11e9-90c5-0b8338f5603c.png)
-
-- Řešení: https://jsfiddle.net/d45tmcay/
-
-![image](https://user-images.githubusercontent.com/20724910/67530937-084e9700-f6c1-11e9-8f51-66bcfe3b60b0.png)
-
-## HTML `<link>` favicon
+/* příklad umístění nově vytvořeného elementu na stránku */
+const body = document.querySelector('body');             // vybrat element pro umístění elementu button
+body.appendChild(buttonSayHello);                        // umístit element button do vybraného elementu
+```
 ```html
-<meta charset="UTF-8">
-<link rel="canonical" href="https://abc.com/xyz">
-<link rel="stylesheet" href="./css/main.css">
-
-<link rel="icon" type="image/png" sizes="180x180" href="./img/favicon-180x180.png">
-<link rel="icon" type="image/png" sizes="96x96" href="./img/favicon-96x96.png">
-<link rel="icon" type="image/png" sizes="32x32" href="./img/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="./img/favicon-16x16.png">
-```
-## Multimédia - obrázky, ikony, web fonty, audio
-- Obrázky JPEG, PNG, ICO, SVG
-  - optimalizovat - zmenšit velikost, komprese - rychlejší načtení stránky
-  - nezneužívat obrázky kvůli pozadí
-- Ikony
-  - Favicon - v `<link>`
-  - Font Awesome - import jako CSS v `<link>` - v případě, že chcete používat hodně ikon
-    - https://www.w3schools.com/icons/fontawesome_icons_intro.asp
-- Fonty
-  - Web safe
-  - Google Fonts - import jako CSS v `<link>` - https://fonts.google.com/
-  - Stránka by měla využívat jen pár fontů - nepřekombinovat
-  - Výběr fontů musí být vhodný pro typ obsahu - dbejte na čitelnost a výraznost
-- Audio - MP3 / WAV, Video - MP4 / OGG
-  - Zabírají velkou přenosovou kapacitu - je dobré je hostovat mimo web
-  - Lze ovládat pomocí JavaScriptu
-```html
-   <audio controls>
-       <source src="audio/sound1.mp3" type="audio/mpeg">
-       Your browser does not support the audio element.
-   </audio>
-   <video width="320" height="240" controls autoplay poster="video/movie.jpg">
-       <source src="video/movie1.mp4" type="video/mp4">
-       <source src="video/movie1.ogg" type="video/ogg">
-       <track src="video/subtitles_en.vtt" kind="subtitles" srclang="en" label="English">
-       Your browser does not support the video tag.
-   </video>
-```
-- video embedding pomocí iframe:
-```html
-<iframe src="https://www.youtube.com/embed/4-QbSIMEnYo" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"></iframe>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>One-punch example</title>
+</head>
+<body>
+  <h1>One-punch page</h1>
+  <p>One-punch paragraph</p>
+  <script src="./js/main.js"></script>
+</body>
+</html>
 ```
 
+## Základy programování v JS
+- http://www.w3schools.com/js/js_syntax.asp
+- https://developer.mozilla.org/en-US/docs/Web/JavaScript
+- https://github.com/4iz268/cviceni/tree/master/08-js-uvod/
 
-## SVG orientačně
-- https://github.com/4iz268/cviceni/tree/master/06-svg/
-- Vektorová grafika 2D, standard SVG 1.1 - matematické základy!
-- Standardní formát v XML 1.0 - **lze editovat jako text**
-- "Snadná" **animace**
-- Doporučený editor: **[svg-edit](https://svg-edit.github.io/svgedit/)**, **Inkscape**, **Corel Draw**, **AI**, **Sketch**
-- Vytváří tvary jako kruh, obdélník i složitější věci
-  - Nelze použít pro fotografie (tam je rastr/pixely)
-- Pro ilustrace - **logo**, **ikony**, ...
-- **Škáluje do nekonečna**, flexibilní, dynamický, čistý, responzivní
-- Lze **manipulovat pomocí CSS** v případě inline SVG (dát tomu class)
-- Příklady - https://github.com/4iz268/cviceni/tree/master/06-svg/
-![image](https://user-images.githubusercontent.com/20724910/67401622-b36f2b80-f5af-11e9-862c-03af8ee8a224.png)
+### Komentáře
+```js
+// one-line comment
+/*
+multiline comment
+multiline comment
+*/
+```
+
+### Primitivní datové typy, pole a objekty
+```js
+true, false                            // Boolean     - typeof -> 'boolean'
+1, 2, 3, 3.14, 2.718                   // Number      - typeof -> 'number'
+'1', '2', 'Yu-Gi-Oh!', 'hakuma matata' // String      - typeof -> 'string'
+undefined                              // undefined   - typeof -> 'undefined'
+null                                   // null object - typeof -> 'object'
+{}, { name: 'Adam' }                   // object      - typeof -> 'object'
+[], ['one', 'two', 'three']            // object      - typeof -> 'object'
+```
+
+### Statement / příkaz
+```js
+const language = 'JavaScript'; // statement 1
+const level = 9999;            // statement 2
+```
+
+### Deklarace proměnných
+| **keyword** | **scope**       | **update** | **re-declare** | **hoisting** | **default value** | **initialization** |
+|-------------|-----------------|------------|----------------|--------------|-------------------|--------------------|
+| **var**     | global/function | yes        | yes            | to top       | undefined         | optional           |
+| **let**     | block           | yes        | no             | to top       | undefined         | optional           |
+| **const**   | block           | no         | no             | to top       | must init         | mandatory          |
+
+```js
+// camelCase!
+const isVisible = true;
+const isInvisible = true;
+```
+
+### Konvence psaní názvů proměnných
+```js
+const person = undefined;               // Letters
+const car1 = undefined;                 // Numbers
+const PEDO_BEAR = undefined;            // Underscore
+const gummy_bear = undefined;           // Underscore
+const _ember = undefined;               // Underscore
+const $computer = undefined;            // Dollar Sign
+const myFirstVariable = undefined;      // camelCase - preferovaný styl v JavaScriptu
+const MyAwesomeClass = undefined;       // PascalCase - pro třídy a funkční komponenty
+```
+
+### Funkce
+```js
+const add = (a, b) => {
+  const result = a + b;
+  return result;
+};
+const addResult = add(10, 20);
+```
+
+### Arrays
+```js
+const friends = ['Jim', 'Beam', 'Jack', 'Daniels'];
+```
+
+### Objects
+```js
+const book = {
+  title: 'Harry Potter',
+  price: '250.00',
+  currency: 'CZK',
+};
+```
+
+### Operátory
+```js
+x = 42; y = 8; a = true; b = false;               // assignment
+x === 42; x > 40; x >= 42; x < 50; x <= 42        // comparison
+z = x + y; w = x * y; v = y / x; x++; y--;        // arithmetic
+a && b; a || b; !a && !b;                         // logical
+'Hello' + ' ' + 'world'; `${'Hello'} ${'world'}`; // string
+a ? b : c                                         // conditional
+```
+
+### Čtení vlastností objektu
+```js
+const cat = {
+  name: 'Tom',
+  speed: 9000,
+  neow: () => {
+    alert('Mewtwo!');
+  };
+};
+cat.name;
+cat.speed;
+cat.meow();
+```
+
+- https://hackernoon.com/the-art-of-naming-variables-52f44de00aad
+- Práce na cvičení: 
+  - vytvořte soubor `main.js` a nalinkujte ho na stránku `index.html`
+  - vyzkoušejte si deklaraci všech zmíněných datových typů společně s vytvořením proměnných
+  - pro kontrolu datového typu vypište na konzoli hodnoty všech deklarovaných proměnných včetně názvů jejich typů (pomocí `typeof`)
+  - vytvořte si funkci, která dokáže vynásobit 3 čísla `a`, `b`, a `c` (pokud to jde) a vrátit výsledek
+  - sepište si sezam alespoň 5 ovocí, zvířat nebo měst, a uložte je do pole pod odpovídající proměnnou
+  - vytvořte si objekt s informacemi o nějakém prodejním artiklu (kniha, auto, mobil, rohlík, ...), tj. bude obsahovat např. následující údaje: název, cena, měna, hmotnost, měrná jednotka, počet skladem, dostupnost, ...
+  - vypište na konzoli výsledek porovnávání dvou číselných hodnot, zda jsou si rovny, nebo jedna je menší/větší než druhá
+  - vypište na konzoli výsledek porovnávání dvou retězcových hodnot
+  - vytvořte funkci, která dokáže vypsat na konzoli smysluplnou oznamovací větu o Vašem jménu, věku, kde a co studujete, přičemž Tyto informace budou předány do parametru této funkce v podobě objektu
+
+### Podmínky
+```js
+if (a) {
+  doThis();
+} else {
+  doThat();
+}
+```
+
+### Čtení pole
+```js
+const things = [1, '1', { name: 'Joe' }, undefined, ['apple', 'pear'], true, null];
+consooe.log(things[0]); // 1
+consooe.log(things[1]); // '1'
+consooe.log(things[2]); // { name: 'Joe' }
+```
+
+### Cykly
+```js
+for (let i = 0; i < things.length; i++) {
+  console.log(things[i]);
+}
+things.forEach((thing) => {
+  console.log(thing);
+});
+```
+
+### Metody pole
+```js
+things.push(5);
+things.unshift(1);
+things.slice(0, 5);
+things.pop();
+things.map(() => {});
+things.filter(() => {});
+```
+
+- Práce na cvičení:
+  - vytvořte funkci, která vypíše kategorii věku člověka podle zadaného věku v argumentu funkce. https://www.statcan.gc.ca/eng/concepts/definitions/age2
+  - vytvořte funkci, která vypíše na konzoli pod sebou všechny položky pole, které dostane na argumentu
+  - vytvořte funkci, která odebere první a poslední prvek z pole, a toto změněné pole vrátí
 
 ## Domácí úkol
-- Vytvořte následující stránku s uvedeným layoutem pomocí `flexbox`
-  - [Výchozí HTML](https://github.com/nvbach91/4IZ268-2024-2025-ZS/blob/main/www/nguv03/cv05x/layouts/task-dashboard.html)
-  - [Náhled řešení 1 (layout)](https://github.com/nvbach91/nvbach91/assets/20724910/937fc825-4c95-4141-adcc-d660f2622892)
-  - [Náhled řešení 2 (finální stránka s obsahem)](https://github.com/nvbach91/nvbach91/assets/20724910/e9731c9b-cc7e-4d6a-9316-9332ce3770c8)
-  - [Náhled podobného layoutu v praxi](https://github.com/nvbach91/nvbach91/assets/20724910/3d273d54-28af-4fa8-92fa-f135ec13c299)
-  - Do jednotlivých boxů doplňte libovolný obsah, např. spinner, obrázek, embedded video, nadpis, text, ...
-  - Barvy pozadí jednotlivých boxů lze libovolně měnit nebo odstranit.
-  - Používejte meta tagy.
-  - Přidejte favicon.
-  - Vyberte si font z https://fonts.google.com a aplikujte ho na tuto stránku.
-  - Použijte [font-awesome](https://www.w3schools.com/icons/fontawesome_icons_intro.asp) a přidejte ikony na levou stranu v tlačítkách v levém menu
-  - Při hoveru na položku v levém menu se barva tlačítka změní na zelenou - použijte kombinaci `transition` + `:hover`
+- Vyřešte úlohy, které jsou uvedené v následujícím souboru:
+  - https://github.com/nvbach91/4IZ268-2024-2025-ZS/blob/main/www/nguv03/cv05x/homework.js,
 
 ### Termín odevzdání
 - 23:59:59 před dalším cvičením
 
 ### Způsob odevzdání
-- Vypracovaný úkol nahrajte na server eso aby stránky byly dostupné přes následující odkaz (doplnit xname) + napište odkaz do určeného vlákna v Issues:
-  - https://eso.vse.cz/~xname/cv05/homework/
-
-## POZOR - pokyny pro odevzdání SP1 
-- https://github.com/nvbach91/4IZ268-2024-2025-ZS/wiki/P-Pokyny-SP1
-
+- Vypracovaný úkol nahrajte na server eso a na GitHub přes Pull Request - [Návod](https://github.com/nvbach91/4IZ268-2024-2025-ZS/wiki/P-Postup-odevzdani-DU-pres-Pull-Request)

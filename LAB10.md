@@ -1,77 +1,98 @@
 # Vývoj webových aplikací - JavaScript
 - https://4iz268.github.io/cviceni/
 
-## Postřehy z opravy domácího úkolu (JavaScript Caesarova šifra)
-- `element.innerHTML += '<li>item</li>';`
-- `element.innerHTML = '<li>item</li>';`
-- `element.appendChild(newElement);`
-- nepoužívat `innerHTML` pokud do něho přidáváte obsah z externích zdrojů, nad kterými nemáte kontrolu - hacker Vám tam může hodit cokoliv
-- bezpečnější bude `document.createElement` a `innerText`
-- elementy vybírejte a ukládejte do proměnných pomocí querySelectoru pouze jednou při inicializaci skriptu
-- nezapomínejte na základní věci jako const, let, závorky, středníky
-- funkce `alert()` funguje tak, že zastaví kód v místě jeho volání, takže spíše nepoužívat
-- formátování kódu, indentace, názvy proměnných
-
 ## Obsah
-- Formuláře, události, selektory
-- Debugging v prohlížeči
-- Projekt Pokedex
-  - https://github.com/nvbach91/4IZ268-2024-2025-ZS/tree/master/www/nguv03/cv10x/pokedex
-  - Procvičujeme DOM metody, funkce, cykly, event handling, zpracování uživatelských vstupů, atd. 
-- Domácí úkol
+- REST API
+- Procvičování AJAX
+- OAuth
+- HTML5 Browser API
+- Bootstrap demo
+- Pokyny k odevzdání SP2
+- domácí úkol
 
-## Formuláře
-- https://github.com/4iz268/cviceni/tree/master/10-formulare/
-- Vytváření formulářů
-- Zpracování formulářů
-- Validace formulářů pomocí HTML5 a pomocí JavaScriptu
+## Využití externích zdrojů REST API
+- jsou to servery, kam lze dotazovat na zdroje nebo posílat data z klienta
+- protokol HTTP/S
+- typy požadavků: GET, POST, PUT, DELETE, ...
+- stavové kódy HTTP https://en.wikipedia.org/wiki/List_of_HTTP_status_codes
+- mohou vyžadovat autentizaci (je potřeba registrace, přihlášení, session, token, API klíče, OAuth, atd.), v tom případě je potřeba ji naimplementovat podle dokumentace služby
 
-## Debugging v JavaScriptu
-- otevřete si Developer tools (konzoli) a přejděte na zdrojový kód (soubor `main.js`)
-- Chrome: View/Developer/JavaScript Console
-- zvolte si breakpoint např. ve funkci, která ne nabindovaná k nějaké události a v aplikaci tuto událost spusťte
-- sledujte celkový stav aplikace a postupně vykrokujte v místě breakpointu
-- také si ověřte uložené hodnoty v proměnných v rámci scope vybrané funkce
+## URL Parametry, URL Path a Request Payload
+- v URL lze dodat informace pro upřesnění požadavku tzv. query params
+- v případě požadavku GET se tyto parametry dávají do URL v podobě klíč=hodnota:
+  - nejprve přidáme otazník `?`
+  - pak postupně přidáváme parametry `id=1`, `source=official`
+  - parametry oddělíme ampersandem `&`
+  - např. `https://example.com/api/users?id=1&source=official`
+  - např. `https://samples.openweathermap.org/data/2.5/weather?q=London,uk&appid=b6907d289e10d714a6e88b30761fae22`
+  - pokud se v parametrech vyskytují znaky s diakritikou nebo znaky speciální, je potřeba je zakódovat - https://www.w3schools.com/tags/ref_urlencode.asp
+- u některých REST API parametry jsou rozpoznané pod **URL path**, tj. podle pořadí parametrů v cestě URL
+  - např. `https://reqres.in/api/users/2`
+  - např. `https://pokeapi.co/api/v2/pokemon/1/`
+- v případě POST požadavku se parametry dávají do datového objektu tzv. **Payload** (nebo-li příloha)
+- co použít záleží na specifikaci serveru
 
-## Pokedex demo
-- Kde vzít data: 
-  - https://pokemondb.net/pokedex/all
-  - https://pokemondb.net/pokedex/bulbasaur
-  - https://pokeapi.co/docs/v2#pokemon
-- Funkční požadavky:
-  - uživatel napíše jméno Pokemona do inputu, potvrdí a přidá se karta s fotkou Pokemona a jeho název do kolekce
-  - uživatel napíše více jmen do inputu a potvrdí a objeví se karty s odpovídajícími fotkami
-  - u každého Pokemona bude tlačítko Odebrat
-  - ošetření uživatelského vstupu: prázdné stringy, čísla, atp. před přidáváním
-  - v kolekci nesmí být dva stejní Pokemoni, čili nemůžeme přidat Pokemona, když už ho máme v kolekci
-  - když uživatel klikne na nějakého Pokemona tak se vhodným způsobem zvýrazní, např. ukáže se na zvětšeném plátně
-  - filtr pro vyhledávání Pokemona v kolekci (po každém klávesovém zadání do inputu se seznam zaktualizuje podle zadané hodnoty a ukáže pouze Pokemony, jejichž názvy obsahují zadanou hodnotu)
-  - při generování Pokémona se načítají jeho informace z externího serveru (a potom se zobrazí) - AJAX
-  - DEMO: https://fcp.vse.cz/4IZ268/2018-2019-ZS/www/nguv03/pokemons/
+## Procvičování AJAX GET
+- napište AJAX příkaz pro stažení údajů o libovolném pokemonu z https://pokeapi.co a vypište na stránku jejich ID, jméno, typ, hmotnost, a výšku
+- napište AJAX příkaz pro stažení údajů o uživatelích z https://jsonplaceholder.typicode.com a vypište jejich jména a email na stránku do uspořádaného seznamu
+- napište AJAX příkaz pro stažení údajů o uživatelích z https://reqres.in a vypište jejich jména a email na stránku do uspořádaného seznamu. Tento endpoint vrací data v určitém počtu výsledků (tzv. stránkování). Vytvořte navigační tlačítka (předchozí, následující) pro toto stránkování, tj. aktualizujte seznam uživatelů po kliknutí na stránkování.
 
-## fetch API v JavaScriptu (AJAX)
-- komunikace mezi klientem (prohlížeč) a serverem probíhá přes HTTP protokol (většinou RESP API)
-- prohlížeč JavaScriptem zakládá a posílá požadavky na server a server vrací odpověď zpátky do prohlížeče
-- v rámci serverové odpovědi najdeme potřebná data pro další zpracování
-```js
-fetch('https://pokeapi.co/api/v2/pokemon/pikachu').then((resp) => {
-    return resp.json();
-}).then((data) => {
-    console.log(data); // tady jsou data
-});
-```
+## Procvičování AJAX POST, PUT, DELETE
+- napište AJAX příkaz pro vytvoření nového uživatele na serveru https://jsonplaceholder.typicode.com a poté zjistěte, že se změna opravdu nastala voláním AJAX GET požadavku na tentýž zdroj
+- napište AJAX příkaz pro změnu údaje jednoho uživatele na serveru https://jsonplaceholder.typicode.com a poté zjistěte, že se změna opravdu nastala voláním AJAX GET požadavku na tentýž zdroj
+- napište AJAX příkaz pro výmaz jednoho uživatele na serveru https://jsonplaceholder.typicode.com a poté zjistěte, že se změna opravdu nastala voláním AJAX GET požadavku na tentýž zdroj
 
-## Domácí úkol
-- Znalosti a dovednosti z předchozích domácích úkolů a z účasti na cvičeních jsou nezbytné ke zvládnutí tohoto úkolu. Takže doporučuji, pokud jste neudělali ty staré úkoly, abyste je vyřešili ještě předtím, než se vrhnete do tohoto úkolu. Na druhou stranu si ale myslím, že tento úkol není až tak časově náročné, jednalo by se o 40-60 řádků kódu. Pokud jste dávali pozor na cvičení, neměli byste mít příliš velký problém.
-- Zadání: https://github.com/nvbach91/4IZ268-2024-2025-ZS/tree/master/www/nguv03/cv10x/homework
-- Úkol vypracujte a odevzdejte přes Pull Request ([návod](https://github.com/nvbach91/4IZ268-2024-2025-ZS/wiki/P-Postup-odevzdani-DU-pres-Pull-Request)) a také nahrajte na server eso, aby byl dostupný přes odkaz: https://eso.vse.cz/~xname/cv10/homework (doplňte svůj xname), odkaz mi napište také do Pull Requestu
-- Termín odevzdání: 23:59:59 před dalším cvičením
+## Pravidlo pro volání AJAX ve webových aplikacích
+- pokud voláte AJAX požadavek někam na server, je potřeba uživateli zobrazit nějaký `spinner/loader` buď přes celou obrazovku nebo lépe na nějakém určeném místě, aby uživatel mohl dále prohlížet stránku (samozřejmě je potřeba ošetřit opětovné pokusy od uživatele)
+- po skončení volání, tj. v momentě kdy dostanete odpověď, `spinner/loader` zase schováte
+- příklad spinneru v CSS najdete zde: https://github.com/nvbach91/4IZ268-2024-2025-ZS/wiki/LAB05
 
-## jQuery
-- přepis aplikace Pokedex do jQuery - porovnání
+## Problém s CORS policy
+- Cross-Origin Resource Sharing (CORS) je způsob jak zpřístupnit vybraná data z vybraných zdrojů tzv. originu.
+- `cross-origin` HTTP požadavek znamená, že webová aplikace pošle tento požadavek na URL, který obsahuje odlišný origin (doména, protokol, port) od jejího originu.
+- Externí servery musí umožnit CORS policy, abyste (jako third-party aplikace) s nimi mohli komunikovat pomocí AJAX
 
-## Příště
-- jQuery
-- JSON, AJAX
-- API služby
-- HTML5 API (localStorage, IndexedDB, sound, video, ...)
+## OAuth
+- jednotný a otevřený protokol pro bezpečnou autentizaci na API
+  - pro mobilní, webové i desktopové aplikace
+- delegované zpřístupnění zdrojů
+- OAuth dává možnost sdílet uživatelské data a identity aniž by uživatel musel provozovateli služby prozrazovat své heslo 
+- obecný postup:
+  - uživatel žádá o nějaký zdroj (login, stažení dat, ...) ve vaší aplikaci
+  - vaše aplikace zjistí, že není přihlášený, tak uživatele přesměruje na stránku poskytovatele OAuth (např. Facebook, Google, ...), aby se tam prřihlásil
+  - uživatel se zde přihlásí, a pak je přesměrován zpět do vaše aplikace (přihlašovat se pokaždé nemusí, záleží na toleranci OAuth poskytovatele)
+  - v aplikaci nyní budete mít informace v podobě tokenů, které použijete pro dotazování na informační zdroje z dotyčného serveru, např. osobní údaje uživatele jako jméno, e-mail, ...
+- některé API umožňují přístup k veřejným informacím na základě pouhé registrace a připojení přístupového tokenu v požadavcích
+- nicméně k osobním údajům a jiným citlivým informacím se dostanete pouze přes řádného OAuth protokolu
+
+## Domácí úkol za 2 body
+- zadání: https://github.com/nvbach91/4IZ268-2024-2025-ZS/tree/master/www/nguv03/cv10x/homework
+- termín odevzdání do Nového roku (31.12.)
+- vypracovaný úkol nahrajte na server eso.vse.cz, aby byl dostupný přes odkaz https://eso.vse.cz/~xname/cv10/homework, tento odkaz napište do Pull Requestu
+- kód odevzdejte přes Pull Request - [návod](https://github.com/nvbach91/4IZ268-2024-2025-ZS/wiki/P-Postup-odevzdani-DU-pres-Pull-Request)
+
+## HTML5 Browser API
+- https://github.com/4iz268/cviceni/tree/master/12-api/
+
+## Bootstrap demo
+- https://getbootstrap.com/docs/4.4/getting-started/introduction/
+
+## Pokyny k odevzdání SP2
+- https://github.com/nvbach91/4IZ268-2024-2025-ZS/wiki/P-Pokyny-SP2
+
+## Další příklady API
+- https://app.sportdataapi.com/
+- https://developer.spotify.com/documentation/web-api/
+- http://www.omdbapi.com/
+- https://openweathermap.org
+- https://newsapi.org/docs
+- https://restdb.io/docs/quick-start#restdb
+- https://spoonacular.com/food-api/docs
+- https://www.thecocktaildb.com
+- https://api.rawg.io/docs/ 
+- https://developers.giphy.com/docs/api
+- https://thedogapi.com/
+- https://developers.google.com/youtube/
+- https://developer.twitter.com/en/docs/twitter-api
+- https://api.instagram.com
+

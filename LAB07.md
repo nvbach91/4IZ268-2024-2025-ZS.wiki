@@ -1,113 +1,77 @@
 # Vývoj webových aplikací - JavaScript
 - https://4iz268.github.io/cviceni/
 
-## Oprava domácího úkolu (JavaScript)
-- Pokud byste chtěli dostat nějakou hodnotu současného datumu, lze využít `new Date()`
-- new Date().getFullYear()
-- použít jen jeden způsob deklarace funkce
-```js
-const add = () => {}; // preferovaný
-//vs 
-function add() {}
-```
-- nešetřit s názvy proměnných stylem S, V, ... ale area, volume, ...
-- nezapomenout na ukončení příkazu pomocí středníku
-- nezapomenout na vrácení výsledku z funkce pro další použití jinde (úlohy 9 a 10)
-- vždy používat === pro porovnávání hodnot
-- naformátovat kód
-- pokud funkce vrátí true/false, je možné vynechat === true
-- názvy proměnných i funkcí v angličtině a podle doporučené konvence
-- kontrola číselných argumentů isNaN, typeof
-- `if { return ...}` pak netreba `else`
-- `var` nepouzivat, nezapomenout na `let`, `const`
-- přepoužít funkci
-- camelCase vs PascalCase
-
+## Postřehy z opravy domácího úkolu (JavaScript Caesarova šifra)
+- `element.innerHTML += '<li>item</li>';`
+- `element.innerHTML = '<li>item</li>';`
+- `element.appendChild(newElement);`
+- nepoužívat `innerHTML` pokud do něho přidáváte obsah z externích zdrojů, nad kterými nemáte kontrolu - hacker Vám tam může hodit cokoliv
+- bezpečnější bude `document.createElement` a `innerText`
+- elementy vybírejte a ukládejte do proměnných pomocí querySelectoru pouze jednou při inicializaci skriptu
+- nezapomínejte na základní věci jako const, let, závorky, středníky
+- funkce `alert()` funguje tak, že zastaví kód v místě jeho volání, takže spíše nepoužívat
+- formátování kódu, indentace, názvy proměnných
 
 ## Obsah
-- String operations and methods
-- DOM manipulation
-- JavaScript events
-- Formulář: button a input
-- DEMO: todo list/pokedex
+- Formuláře, události, selektory
+- Debugging v prohlížeči
+- Projekt Pokedex
+  - https://github.com/nvbach91/4IZ268-2024-2025-ZS/tree/master/www/nguv03/cv07x/pokedex
+  - Procvičujeme DOM metody, funkce, cykly, event handling, zpracování uživatelských vstupů, atd. 
 - Domácí úkol
 
-## String operations and methods
+## Formuláře
+- https://github.com/4iz268/cviceni/tree/master/10-formulare/
+- Vytváření formulářů
+- Zpracování formulářů
+- Validace formulářů pomocí HTML5 a pomocí JavaScriptu
+
+## Debugging v JavaScriptu
+- otevřete si Developer tools (konzoli) a přejděte na zdrojový kód (soubor `main.js`)
+- Chrome: View/Developer/JavaScript Console
+- zvolte si breakpoint např. ve funkci, která ne nabindovaná k nějaké události a v aplikaci tuto událost spusťte
+- sledujte celkový stav aplikace a postupně vykrokujte v místě breakpointu
+- také si ověřte uložené hodnoty v proměnných v rámci scope vybrané funkce
+
+## Pokedex demo
+- Kde vzít data: 
+  - https://pokemondb.net/pokedex/all
+  - https://pokemondb.net/pokedex/bulbasaur
+  - https://pokeapi.co/docs/v2#pokemon
+- Funkční požadavky:
+  - uživatel napíše jméno Pokemona do inputu, potvrdí a přidá se karta s fotkou Pokemona a jeho název do kolekce
+  - uživatel napíše více jmen do inputu a potvrdí a objeví se karty s odpovídajícími fotkami
+  - u každého Pokemona bude tlačítko Odebrat
+  - ošetření uživatelského vstupu: prázdné stringy, čísla, atp. před přidáváním
+  - v kolekci nesmí být dva stejní Pokemoni, čili nemůžeme přidat Pokemona, když už ho máme v kolekci
+  - když uživatel klikne na nějakého Pokemona tak se vhodným způsobem zvýrazní, např. ukáže se na zvětšeném plátně
+  - filtr pro vyhledávání Pokemona v kolekci (po každém klávesovém zadání do inputu se seznam zaktualizuje podle zadané hodnoty a ukáže pouze Pokemony, jejichž názvy obsahují zadanou hodnotu)
+  - při generování Pokémona se načítají jeho informace z externího serveru (a potom se zobrazí) - AJAX
+  - DEMO: https://fcp.vse.cz/4IZ268/2018-2019-ZS/www/nguv03/pokemons/
+
+## fetch API v JavaScriptu (AJAX)
+- komunikace mezi klientem (prohlížeč) a serverem probíhá přes HTTP protokol (většinou RESP API)
+- prohlížeč JavaScriptem zakládá a posílá požadavky na server a server vrací odpověď zpátky do prohlížeče
+- v rámci serverové odpovědi najdeme potřebná data pro další zpracování
 ```js
-const str = 'Barrack Obama';
-str.length           === 13;
-str.indexOf('k')     === 6;
-str.lastIndexOf('a') === 12;
-str.search('Oba')    === 8;
-str.slice(2, 4)      === 'rr';
-str.slice(8)         === 'Obama';
-str.slice(-5)        === 'Obama';
-
-str.replace('rack', 'rock') === 'Barrock Obama';
-str.replace(/a/g, e)        === 'Berreck Obeme;
-str.toUpperCase()           === 'BARRACK OBAMA';
-str.toLowerCase()           === 'barrack obama';
-str.charAt(0)               === 'B';
-str.split(' ').join(' ')    === ['Barrack', 'Obama'].join(' ');
-
-const str2 = '  extrra  spaces   ';
-str2.trim() === 'extrra  spaces';
-```
-
-### DOM manipulation
-```js
-document.querySelector()
-document.querySelectorAll()
-element.innerHTML
-element.innerText
-element.textContent
-element.classList // .add(), .remove(), .contains(), .toggle()
-element.style
-```
-
-```js
-document.createElement('li');
-element.classList.add('selected');
-element.addEventListener('submit', (e) => {
-  e.preventDefault();
+fetch('https://pokeapi.co/api/v2/pokemon/pikachu').then((resp) => {
+    return resp.json();
+}).then((data) => {
+    console.log(data); // tady jsou data
 });
-element.addEventListener('click', () => {
-});
-parentElement.appendChild(childElement);
-childElement.remove();
 ```
-
-### JavaScript events
-```js
-element.addEventListener('click',     () => {});
-element.addEventListener('change',    () => {});
-element.addEventListener('mouseover', () => {});
-element.addEventListener('mouseout',  () => {});
-element.addEventListener('keydown',   () => {});
-element.addEventListener('submit',    () => {});
-```
-
-## Demo: todo list/pokedex
-- Create a TODO list
-  - Create new todo items with custom names
-  - Show item name after clicking on an item
-  - Highlight the clicked item
-  - Remove individual items
-  - Remove all items
-  - https://github.com/nvbach91/4IZ268-2024-2025-ZS/tree/master/www/nguv03/cv07x/pokedex
-  - https://fcp.vse.cz/4IZ268/www/nguv03/pokemons/
 
 ## Domácí úkol
+- Znalosti a dovednosti z předchozích domácích úkolů a z účasti na cvičeních jsou nezbytné ke zvládnutí tohoto úkolu. Takže doporučuji, pokud jste neudělali ty staré úkoly, abyste je vyřešili ještě předtím, než se vrhnete do tohoto úkolu. Na druhou stranu si ale myslím, že tento úkol není až tak časově náročné, jednalo by se o 40-60 řádků kódu. Pokud jste dávali pozor na cvičení, neměli byste mít příliš velký problém.
 - Zadání: https://github.com/nvbach91/4IZ268-2024-2025-ZS/tree/master/www/nguv03/cv07x/homework
+- Úkol vypracujte a odevzdejte přes Pull Request ([návod](https://github.com/nvbach91/4IZ268-2024-2025-ZS/wiki/P-Postup-odevzdani-DU-pres-Pull-Request)) a také nahrajte na server eso, aby byl dostupný přes odkaz: https://eso.vse.cz/~xname/cv07/homework (doplňte svůj xname), odkaz mi napište také do Pull Requestu
+- Termín odevzdání: 23:59:59 před dalším cvičením
 
-### Termín odevzdání
-- 23:59:59 před dalším cvičením
-
-### Způsob odevzdání
-- Vypracovaný úkol nahrajte na server eso a na GitHub přes Pull Request - [Návod](https://github.com/nvbach91/4IZ268-2024-2025-ZS/wiki/P-Postup-odevzdani-DU-pres-Pull-Request)
-
+## jQuery
+- přepis aplikace Pokedex do jQuery - porovnání
 
 ## Příště
 - jQuery
 - JSON, AJAX
 - API služby
+- HTML5 API (localStorage, IndexedDB, sound, video, ...)

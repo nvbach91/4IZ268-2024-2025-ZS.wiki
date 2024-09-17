@@ -1,344 +1,239 @@
 # Vývoj webových aplikací - JavaScript
 - https://4iz268.github.io/cviceni/
 
-## Postřehy z domácích úkolů
-- používat `===` místo `==`, resp. `!==` místo `!=`
-- `undefined`, `null`, `0`, `false`, `NaN`, `''` jsou "nepravdivé" - lze dávat do `if`
-- ostatní jsou "pravdivé" - lze dávat do `if`
-- `typeof null === 'object'`, `typeof [] === 'object'`, `typeof new Date() === 'object'`
-- ukončit příkazy středníkem!
-- nepoužívat `eval()`
-- naformátovat kód
-
 ## Obsah
-- Užitečné funkce a featury v JavaScriptu + ES6
-- Knihovny pro JavaScript
-- jQuery
-- JSON
-- AJAX
-- Wireframe aplikace
-- návrhy SP2
+- Procvičování OAuth - Facebook
+- Pluginy
+  - Bootstrap
+  - Chart.js
+- HTML5 Browser API
 
-## Užitečné features v JavaScriptu + ES6
-- klasický funkce vs arrow funkce (https://www.geeksforgeeks.org/difference-between-regular-functions-and-arrow-functions/)
-```js
-// classic functions have their own 'this' context
-function () { };
+## Procvičování OAuth
+- registrace developer account https://developers.facebook.com
+- Facebook SDK https://developers.facebook.com/docs/facebook-login/web
+- Řešení https://github.com/nvbach91/4IZ268-2024-2025-ZS/tree/master/www/nguv03/cv11x
 
-// arrow functions don't have their own 'this' context
-() => { };
-// implicit return
-const multiply = (a, b) => a * b;
-```
-- deklarace proměnných pomocí `const`, `let`
-```js
-const inputs = document.querySelectorAll('input');
-for (let i = 0; i < inputs.length; i++) { }
-```
-- string interpolation
-```js
-const name = 'Dave';
-const sentence1 = 'My name is ' + name + '.';
-const sentence2 = `My name is ${name}.`;
-sentence1 === sentence2;
-
-const article = { title: 'Pokemons gone wild', text: 'Lorem ipsum' };
-const dom = `
-  <article>
-    <h2>${article.title}</h2>
-    <p>${article.text}</p>
-  </article>
-`;
-```
-- IIFE (Immediately Invoked Function Expression)
-```js
-(() => {
-    console.log('The IIFE was called');
-})();
-```
-- `for-in` loop (iterace v objektu)
-```js
-const product = { name: 'Samsung Galaxy Smartphone', price: 10000, currency: 'CZK' };
-for (let key in product) {
-    console.log(key, product[key]);
-}
-```
-- `forEach` loop (iterace v poli, pokud nebudeme přerušovat)
-```js
-const numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-let total = 0;
-numbers.forEach((number) => {
-    total += number;
-});
-```
-- transformace položek v poli pomocí metody `Array.map`
-```js
-const numbers = [1, 2, 3, 4];
-const squares = numbers.map((val) => {  
-    return val * val;  
-});
-// squares: [1, 4, 9, 16]
-
-const names = ['Dave', 'John', 'Phil', 'Henry'];
-const nameItems = names.map((name) => {  
-    return `<div class="name">${name}</div>`;  
-}).join('');
-// nameItems:
-//   <div class="name">Dave</div>
-//   <div class="name">John</div>
-//   <div class="name">Phil</div>
-//   <div class="name">Henry</div>
-```
-- další užitečnosti
-```js
-const intervalId = setInterval(() => {
-  console.log('every 1 second');  
-}, 1000); // Calls a function at specified intervals
-
-const timeoutId = setTimeout(() => {
-  console.log('after 1 second');
-}, 1000); // Calls a function after a specified amount of time
-
-clearInterval(intervalId);
-
-clearTimeout(timeoutId);
-```
-## JavaScript good practice
-- ukládat věci z DOMu do proměnných, pokud s nimi budeme pracovat opakovaně
-- nevytvářet globální proměnné (pod scope `window`)
-- nepoužívat `==` (`!=`) ale `===` (`!==`), 
-- inicializovat proměnné
-- nemodifikovat DOM opakovaně (v cyklu)
-
-## Knihovny pro JavaScript
-- import knihovny - na pořadí záleží, pokud knihovna je závislá na jiné
-- používat zminifikovanou verzi
-- populární knihovny nestahovat k sobě ale používat CDN hosting
+## Bootstrap
 ```html
-<!DOCTYPE html>
-<html>
-<head></head>
-<body>
-  <h1>jQuery demo</h1>
-  <p>Lorem ipsum</p>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.countdown/2.2.0/jquery.countdown.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pikaday/1.8.0/pikaday.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js"></script>
-  <script src="./js/main.js"></script>
-<body>
-</html>
+<!-- Always use a CDN for external libraries! i.e. https://cdnjs.com/ -->
+<!-- The usage of CDN will help reduce net traffic thanks to browser cache -->
+<link rel="stylesheet" href="https://.../4.1.3/bootstrap.min.css">
+
+<script src="https://.../jquery-3.3.1.slim.min.js"></script>
+<script src="https://.../popper.min.js"></script>
+<script src="https://.../4.1.3/js/bootstrap.min.js"></script>
+```
+- Výchozí templaty https://getbootstrap.com/docs/4.1/examples/ 
+- Theme templaty https://bootswatch.com/
+- Buttons https://www.w3schools.com/bootstrap4/bootstrap_ref_js_button.asp
+- Carousel https://www.w3schools.com/bootstrap4/bootstrap_ref_js_carousel.asp
+- Dropdown https://www.w3schools.com/bootstrap4/bootstrap_ref_js_dropdown.asp
+- Modal https://www.w3schools.com/bootstrap4/bootstrap_ref_js_modal.asp
+- Popover https://www.w3schools.com/bootstrap4/bootstrap_ref_js_popover.asp
+- Tabs https://www.w3schools.com/bootstrap4/bootstrap_ref_js_tab.asp 
+
+## Chart.js - vizualizace dat
+- kreslí do canvas a SVG
+- příklady: https://www.chartjs.org/samples/latest/
+
+## HTML 5 Browser API
+- globální objekt `window` - metody a členské proměnné přímo pod `window` se volají bez reference na `window`
+#### Obecné funkce
+```js
+alert()
+confirm()
+blur()
+focus()
+open()
+close()
+print()
+getSelectionText()
+prompt()
+resizeTo()
 ```
 
-## jQuery
-- https://github.com/nvbach91/4IZ268-2024-2025-ZS/wiki/P-Tutorial-jQuery
+#### Matematické funkce: objekt `Math`
+```js
+Math.random()
+Math.ceil()
+Math.floor()
+Math.round()
+Math.sqrt()
+Math.pow()
+Math.sin()
+Math.cos()
+Math.tan()
+```
 
-## JSON
-- JavaScript Object Notation
-- Datový formát / Syntaxe pro ukládání a výměnu dat
-  - Kolekce klíč-hodnota dvojic - objekt
-  - Uspořádaný seznam hodnot - pole
-- příklad objektu:
+#### Vytvoření datumu a jeho metody
 ```js
-{ "klíč1": "hodnota1", "klíč2": "hodnota2" }
+const now = new Date()
+now.getFullYear()
+now.getMonth() + 1
+now.getDate()
+now.toISOString()
 ```
-- příklad pole:
+
+#### Funkce pro časování
 ```js
-[ "hodnota", "hodnota", "hodnota" ]
+const timeoutId = setTimeout(() => {}, 1000)
+clearTimeout(timeoutId)
+const intervalId = setInterval(() => {}, 1000)
+clearInterval(intervalId)
 ```
-- Datové typy: Number, String, Boolean, Object, Array, null
-- JSON Validátor https://jsonlint.com/
-- JavaScriptové methody pro JSON:
+
+#### Ovládání historie prohlížeče
+- https://developer.mozilla.org/en-US/docs/Web/API/History_API
 ```js
-JSON.parse();     // create JSON from string
-JSON.stringify(); // create string from JSON
+history.length                           // the total number of history entries
+history.back()                           // go back once
+history.back()                           // go back once
+history.forward()                        // go forward once
+history.go(5)                            // go forward 5 entries
+history.go(-2)                           // go back 2 entries
+history.pushState(null, null, 'contact') // add a new entry as if you have gone one page further, with no page refresh
+history.replaceState()                   // replaces the current entry
 ```
-- try/catch pro JSON.parse()
+
+#### Informace o aktuální adrese prohlížeče
 ```js
-const jsonString = '{"name":"Jack","address":"Washington DC"}';
-try {
-  const personObject = JSON.parse(jsonString);
-} catch (e) {
-  console.error(e);
-}
+location.hash
+location.host
+location.hostname
+location.href
+location.origin
+location.pathname
+location.port
+location.protocol
+location.search
+location.assign()
+location.reload()
+location.replace()
 ```
-- příklady JSON ze serveru:
-```js
-// a company object with its information
-{
-   "name": "Veritas Inc.",
-   "capital": 1542000,
-   "employees": ["Bill", "Steve", "Elon"],
-   "address": {
-       "street": "Wall Street 42",
-       "city": "New York",
-       "state": "NY",
-       "country": "United States of America"
-   }
-}
+
+<!--
+#### Appcache - ukládání zdrojů do prohlížeče pro offline práci
+- příklad https://github.com/nvbach91/4IZ268-2024-2025-ZS/tree/master/www/nguv03/cv11x/appcache
+-->
+
+#### Serviceworker
+- místo Appcache se nyní používá Serviceworker https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API
+- příklad https://github.com/nvbach91/4IZ268-2024-2025-ZS/tree/master/www/nguv03/cv11x/serviceworker
+
+#### Více událostí https://developer.mozilla.org/en-US/docs/Web/Events
+
+![image](https://user-images.githubusercontent.com/20724910/70723837-d5f10b80-1cf9-11ea-9a11-354f53eac57b.png)
+
+#### Nahrávání souborů
+```html
+<input id="file-input" type="file">
 ```
 ```js
-// array of books and their authors
-[
-   {
-       "title": "Fantastic Beasts",
-       "author": "J. K. Rowling",      
-       "year": 2001
-   },
-   {
-       "title": "Game of Thrones",
-       "author": "George R.R. Martin",      
-       "year": 1996
-   }
-]
-```
-- jak je dostat ze sevrveru a jak je poslat na server? pomocí AJAX
-```js
-$.getJSON('https://jsonplaceholder.typicode.com/users').done((resp) => {
-  console.log(resp);
+const fileInput = $('#file-input');
+const reader = new FileReader();
+reader.onload = (e) => {
+  const content = reader.result;
+  console.log(content);
+};
+
+$('#load-button').click(() => {
+  const file = fileInput.get(0).files[0];
+  reader.readAsText(file, 'utf8');
+  reader.readAsDataURL(file);
+  reader.readAsBinaryString(file);
+  reader.readAsArrayBuffer(file);
 });
-$.ajax({ 
-  url: 'https://jsonplaceholder.typicode.com/users',
-  method: 'GET',
-  dataType: 'json',
-}).done((resp) => {
-  console.log(resp);
-});
 ```
-
-## AJAX
-- konvenční webová stránka komunikuje se serverem **synchronním způsobem**, tj. uživatel vyplní formulář, **pošle ho a je přesměrován** na jinou stránku s novými informacemi ze serveru
-- s **AJAX**em: data se posílají **v pozadí** pomocí JavaScriptu a podle výsledku se stránka aktualizuje za běhu, žádné přesměrovávání - pak se jedná o tzv. **Single Page (AJAX) Aplikace**
-- usecase: Uživatel může pokračovat v práci zatímco program **načítá data v pozadí**
-- pomocí AJAX můžeme
-  - aktualizovat obsah stránky - bez reloadu stránky
-  - načítat data ze serveru - bez reloadu stránky
-  - posílat data na server - bez reloadu stránky
-- to vše běží na pozadí - tj. můžeme vytvářet asynchronní webové aplikace
-- AJAX je kombinace HTML, CSS, JavaScript, DOM, XHR, JSON, XML, …
-- doporučeným datovým formátem pro přenos  je právě JSON
-- browsery mají zabudovaný objekt **XMLHttpRequest** pro asynchronní komunikace s externími servery. Nebo lze použít knihovny třetích stran
-- příklad volání klasické:
-```js
-// built-in object for HTTP Requests GET
-var xhr = new XMLHttpRequest();
-var url = 'https://jsonplaceholder.typicode.com/posts';
-xhr.open('GET', url);
-xhr.addEventListener('load', function () {  // callback
-  var data = JSON.parse(xhr.responseText);
-});
-xhr.addEventListener('error', function (e) {  // callback
-  console.error('XHR error', e);
-});
-xhr.send();
+#### Geolokace
+- https://github.com/nvbach91/4IZ268-2024-2025-ZS/tree/main/www/nguv03/cv11x/geolocation
+```html
+<script src="http://code.jquerygeo.com/jquery.geo-1.0.0-b3.min.js"></script>
 ```
-- příklad volání v jQuery:
 ```js
-// callback style
-$.ajax({
-  method: 'GET', // or POST, DELETE, OPTIONS ...
-  url: 'https://jsonplaceholder.typicode.com/posts',
-  success: (resp) => {...},
-  error: (error) => {...},
-});
-
-// Promise style - recommended!
-$.ajax({...})                    // $.get({...}) OR $.post({...}) 
-  .done((resp) => {...})
-  .fail((resp) => {...})
-  .always((resp) => {...})
-  .then((resp) => {...});
-```
-
-- vyvarujte se callback hell
-
-![image](https://user-images.githubusercontent.com/20724910/70324922-100d6980-1831-11ea-9021-bd490b21dd95.png)
-
-```js
-// callback hell example - avoid it using promises 
-load('/abc', (abcResp) => {
-    load('/def', (defResp) => {
-        load('/ghi', (ghiResp) => {
-            load('/jkl', (jklResp) => {
-                load('/mno', (mnoResp) => {
-                    load('/pqr', (pqrResp) => {
-                        console.log(...);
-                    });
-                });
-            });
-        });
+if ('geolocation' in navigator) {
+  navigator.geolocation.getCurrentPosition(function(position) {
+    const latitude = position.coords.latitude;
+    const longitude = position.coords.longitude;
+    $("#map").geomap({
+      center: [ longitude, latitude ],
+      zoom: 15
     });
+  }); //API key for geomap: AIzaSyDidOy47JccQLTF3r1j1ssfhEkZF3_ec24
+}
+```
+#### Web storage
+- https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage 
+  - Data (string only) stored in the sessionStorage will survive a page refresh.
+- https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage 
+  - Data (string only) stored in the localStorage will survive a window reopen.
+- Usually used to store user settings and also simple offline data on one site (5MB)
+- Sample application with `localStorage`: https://github.com/nvbach91/4IZ268-2024-2025-ZS/tree/main/www/nguv03/cv11x/localStorage
+```js
+localStorage.setItem('myCat', 'Tom');
+localStorage.getItem('myCat') === 'Tom';
+localStorage.removeItem('myCat');
+localStorage.clear();
+
+// localStorage only supports string data
+// save arrays or objects as JSON string to localStorage
+// parse JSON string back to array or object when needed
+const cats = ['Tom', 'Infinnity', 'Puss', 'Kitty'];
+localStorage.setItem('cats', JSON.stringify(cats));
+localStorage.getItem('cats'); // -> '["Tom", "Infinnity", "Puss", "Kitty"]'
+const storedCats = JSON.parse(localStorage.getItem('cats'));
+```
+
+#### Ukládání do localStorage
+- do localStorage ukládáme data v podobě, s jakou budeme pracovat v kódu po extrakci z localStorage
+- neukládáme všechna data ale pouze klíčové informace jako identifikátor, popř. název, a další vlastní data, související data stahujeme znovu z API podle uložených informací
+- Příklad: nechť máme nějaké knižní záznamy a chceme je všechny uložit do localStorage
+```js
+const booksData = [
+  {
+    "id": "0",
+    "title": "Harry Potter and the Philosopher's stone"
+  },
+  {
+    "id": "1",
+    "title": "Harry Potter and the Chamber of Secrets"
+  }
+  ...
+];
+localStorage.setItem('bookIds', JSON.stringify(booksData.map((book) => book.id)));
+localStorage.getItem('bookIds'); // ["1", "2"]
+```
+- pokud budeme chtít mazat jednotlivé záznamy, tak je ukládáme nejlépe do objektu (ale ztratíme tím pořadí záznamů)
+```js
+const books = {};
+items.forEach((item) => {
+  books[item.id] = item.title;
 });
+console.log(books); // { "1": "Harry Potter and the Philosopher's stone", "2": "Harry Potter and the Chamber of Secrets" }
+localStorage.setItem('books', JSON.stringify(books));
 
-load('/abc').then((abcResp) => {
+delete books["1"];
+console.log(books); // { "2": "Harry Potter and the Chamber of Secrets" }
+localStorage.setItem('books', JSON.stringify(books));
 
-    return load('/def');
-}).then((defResp) => {
-
-    return load('/ghi');
-}).then((ghiResp) => {
-
-    return load('/jkl');
-}).then((jklResp) => {
-
-    return load('/mno');
-}).then((mnoResp) => {
-
-    return load('/pqr');
-}).then((pqrResp) => {
-
-    console.log(...);
-});
+delete books["2"];
+console.log(books); // {}
+localStorage.setItem('books', JSON.stringify(books));
 ```
 
-## Promise
-- co je to Promise? - objekt reprezentující eventuální ukončení / selhání asynchronní operace včetně její výsledky. - cit. MDN
+- pokud budeme chtít mazat jednotlivé záznamy a chceme zachovat pořadí záznamů, můžeme použít metodu `.filter` nad polem
 ```js
-$.ajax({...}) // vrací Promise - thenable
-$.get({...})  // vrací Promise - thenable
-$.post({...}) // vrací Promise - thenable
+const booksData = [
+  {
+    "id": "0",
+    "title": "Harry Potter and the Philosopher's stone"
+  },
+  {
+    "id": "1",
+    "title": "Harry Potter and the Chamber of Secrets"
+  }
+];
+console.log(booksData ); // [ { "id": "0" }, { "id": "1" } ];
+const bookIdToRemove = '1';
+const remainingBooksData = booksData.filter((book) => book.id !== bookIdToRemove);
+console.log(remainingBooksData); // [ { "id": "0" } ];
 ```
-- dostaneme objekt, na kterém lze volat metodu then(callback), jejíž callback se zavolá při ukončení asynchronní operace, podobně jako v případě eventListeneru
-```js
-$.ajax({...}).then((response) => { 
-  doSomethingWith(response);
-});
-```
-- Promise nám umožňuje lépe kontrolovat asynchronní kód, abychom neupadli do tzv. Callback Hellu.
-- Na jQuery Promise objektu obvykle zavoláme metody `done`, `fail` a `always`
-```js
-$.ajax({...})  
-  .done((resp) => { doSomethingWhenDoneWith(resp); })
-  .fail((resp) => { doSomethingWithWhenFailWith(resp); })
-  .always((resp) => { doSomethingAnyway(); });
-```
-- jQuery AJAX events - lze zachytávat události a spustit
-```js
-$.ajaxStart(cb)    // pokud odstartuje první Ajax request na stránce
-$.ajaxStop(cb)     // pokud se doběhnou všechny Ajax requesty na stránce
-$.ajaxComplete(cb) // pokud doběhne jakýkoli Ajax request
-$.ajaxSuccess(cb)  // pokud jakýkoliv Ajax request doběhne správně
-$.ajaxError(cb)    // pokud jakýkoliv Ajax request skončí s chybou
-$.ajaxSend(cb)     // se před odesláním jakékoliv Ajax requestu
-```
-- paralelní volání HTTP požadavků v jQuery
-```js
-$.when(
-  $.getJSON('/abc').done((resp) => { doSomethingWith(resp); }),
-  $.getJSON('/def').done((resp) => { doSomethingWith(resp); }),
-  $.getJSON('/ghi').done((resp) => { doSomethingWith(resp); }),
-  $.getJSON('/jkl').done((resp) => { doSomethingWith(resp); })
-).then(() => {
-  console.log('All promises have resolved');
-});
-```
-
-## Wireframe aplikace
-- tutoriál: https://balsamiq.com/tutorials/articles/firstwireframe/
-- příklad (vytvořeno v draw.io)
-
-![image](https://user-images.githubusercontent.com/20724910/69840854-56752e00-125d-11ea-97de-7c897647d813.png)
-
-
-## Návrh SP2
-- https://github.com/nvbach91/4IZ268-2024-2025-ZS/wiki/P-Pokyny-SP2

@@ -1,152 +1,165 @@
 # Tvorba webových stránek
 - https://4iz268.github.io/cviceni/
 
-## CSS - Cascading Style Sheets - kaskádové styly
-- deklarativní jazyk pro definování vzhledu webové stránky, tj. jak se které elementy na jakém zařízení mají zobrazovat (nebo i tisknout)
-- cílem CSS je efektivní design vzhledu a vizuální struktury webových stránek
-- CSS efektivně umožňuje přepoužívání společných stylů a omezit tím opakování psaní kódu
-
-## CSS Syntaxe
-- v CSS souboru píšeme tzv. **pravidla**
-- **Pravidlo** se skládá z
-  - selektoru
-  - deklarace stylů (název CSS vlastnosti a její hodnota)
-- syntaxe:
-```css
-selektor { 
-  vlastnost-1: hodnota-1;
-  vlastnost-2: hodnota-2;
-  ...
-}
-```
-- anatomie CSS pravidel
-  - ![image](https://user-images.githubusercontent.com/20724910/66580346-8c136a00-eb7e-11e9-86b7-b4cb90568403.png)
-- selektorem vybíráme elementy, na které chceme aplikovat dané CSS vlastnosti (styly)
-- elementy vybíráme většinou podle CSS tříd, např. `.page`, `.card`, `.panel`, které přiřrazujeme HTML elementům
-
-## Jak aplikovat CSS styly do HTML dokumentu
-![image](https://user-images.githubusercontent.com/20724910/66579671-75b8de80-eb7d-11e9-8780-f4ef2e06a6d5.png)
-- **inline** - přímo v atributu `style` nějakého elementu - **!! nepoužívat !!**
-- **internal** - v `<head>` pomocí tagu  `<style>` - **!! nepoužívat !!**
-- **external** - pomocí odkazu na styly v samostatném `.css` souboru pomocí `<link>` 
-- je potřeba oddělit veškeré styly od HTML obsahu, tzn. nepíšeme styly do HTML tagů
-
-## CSS Selektory
-- typy selektorů https://www.w3schools.com/cssref/css_selectors.asp
-  - **tag** selektor - např. `div`
-  - **class** selektor - např. `.post`
-  - **id** selektor - např. `#menu`
-  - **attribute** selektor - např. `[type="button"]`
-  - **pseudo** selektor - např. `button:hover`
-  - selektor **potomka** - např. `div p`
-  - selektor **dítěte** - např. `div > p`
-  - selektor **sourozence** - např. `div + p` a `div ~ p`
-  - **kombinace selektorů** - např. `div.post > p`
-  - **skupina selektorů** - např. `div, p > a, img:hover, .post + #menu`
-
-## CSS Vlastnosti pro aplikování barev
-- barva textu - vlastnost `color` např. `p { color: red; }`
-- barva pozadí 	- vlastnost `background-color` např. `div { background-color: green; }`
-- barva ohraničení - vlastnost `border-color` např. `div { border-color: blue; }`
-
-## CSS Barvy
-- pojmenované - `black`, `white`, `red`, `green`, `blue`, `violet`, `orange`, ...
-- hexadecimální: 
-  - `#000000`, 
-  - `#ffffff`, 
-  - `#ff0000`, 
-  - `#00ff00`, 
-  - `#0000ff`, 
-  - `#abcdef`, ...
-- RGB: 
-  - `rgb(0, 0, 0)`, 
-  - `rgb(255, 255, 255)`, 
-  - `rgb(255, 0, 0)`, 
-  - `rgb(0, 255 ,0)`, ...
-- RGBa: 
-  - `rgba(0, 0, 0, 0.5)`, 
-  - `rgba(255, 255, 255, 0.6)`, 
-  - `rgba(255, 0, 0, 0.7)`, ...
-- HSL: 
-  - `hsl(0, 0, 0)`, 
-  - `hsl(100%, 100%, 100%)`, 
-  - `hsl(100%, 0, 0)`, ...
-- HSLa: 
-  - `hsla(0, 0, 0, 0.5)`, 
-  - `hsla(100%, 100%, 100%, 0.6)`, ...
-
-## CSS Jednotky měření
-![image](https://user-images.githubusercontent.com/20724910/66583600-f24ebb80-eb83-11e9-86aa-0122f82b2de6.png)
-- je jich ještě víc
-
-## CSS vlastnosti - písmo, text, pozadí
-![image](https://user-images.githubusercontent.com/20724910/66583529-cfbca280-eb83-11e9-87b0-1572c8d7ccc9.png)
-
-
-## CSS reference
-- Přehled všech vlastností - https://www.w3schools.com/cssref/default.asp
-- Přehled browser-default vlastností a jejich hodnot - https://www.w3schools.com/cssref/css_default_values.asp
-
-## Práce s více stránkami
-- Vytvořte domovskou stránku `/` s záhlavím a zápatím a nastylujte je
-- Tuto stránku zkopírujte 2x a pojmenujte je `/about/` a `/contact/`
-- Pomocí Live Server otevřete všechny 3 stránky ve 3 oknech prohlížeče
-- Změňte styl CSS pro zápatí a záhlaví a sledujte změnu na všech stránkách
-- Nyní přidávejte obsah do jednotlivých stránek a nastylujte je zvlášť pomocí nových CSS pravidel
-
 ## Kaskádovost a priorita CSS stylů
 - styly se přepisují u shodných vlastností - viz **Developer Tools**
 - `inline` > `internal` > `external` > `browser-default`
 - podle pořadí zápisu
-- podle specifičnosti
+- podle specifičnost
 
-## CSS vnitřní okraj, ohraničení a vnější okraj
-![image](https://user-images.githubusercontent.com/20724910/66583489-ba477880-eb83-11e9-93bf-fb84d7030dcd.png)
+## CSS flexbox layout
+- Tutoriál https://css-tricks.com/snippets/css/a-guide-to-flexbox/
 
-## CSS Box model
-![image](https://github.com/nvbach91/nvbach91/assets/20724910/7c3b62d4-57fc-4352-bada-f9fa487d3bed)
+![image](https://user-images.githubusercontent.com/20724910/67407504-e1f10480-f5b7-11e9-91dd-1d6acdaede3a.png)
 
-## Zobrazení, pozicování
-![image](https://user-images.githubusercontent.com/20724910/66612957-0a462f80-ebc4-11e9-9632-a985df5f5070.png)
+<!--
+## CSS vícesloupcový layout pomocí float
+- table se nepoužívá na layout
+- v kontejneru jsou položky, např. 
+```html
+<div>
+  <div></div>
+  <div></div>
+  <div></div>
+</div>
+```
+- u položek nastavíme `float: left` a procentuání šířku
+- na konci kontejneru přidáme element s `clear: both`
+- šířku jednotlivých sloupců nastavíme pomocí `width`, `min-width`, `max-width`, etc.
+-->
 
-## Pseudo třídy a pseudo elementy
-- https://www.w3schools.com/css/css_pseudo_classes.asp
-- Pseudo třídy definují speciální stavy elementů, např. když je myš nad elementem
-- Pseudo elementy se používají ke stylování specifických částí elementu
-![image](https://user-images.githubusercontent.com/20724910/66613359-81c88e80-ebc5-11e9-8e19-19a5398962db.png)
- 
-## Cvičení
-- Vyzkoušejte uvedené CSS vlastnosti na [tomto HTML dokumentu](https://github.com/nvbach91/4IZ268-2024-2025-ZS/blob/main/www/nguv03/cv03x/pokemons/index.html)
-  - Barva textu (color)
-  - Typ a velikost písma (font-family, font-weight, font-style, font-size, ...)
-  - Odřádkování (line-height)
-  - Zarovnání (text-align)
-  - Pozadí (background-color, background-image, background-size, background-repeat, background-position)
-  - Vnitřní okraje (padding, ...)
-  - Ohraničení (border, ...)
-  - Vnější okraje (margin, ...)
-  - Pozicování (position: absolute, relative, fixed, ...)
-  - Stavy elementů: visited, hover, focus, ...
-- [Náhled řešení 1](https://github.com/nvbach91/nvbach91/assets/20724910/9f4c4682-56b4-4f7c-bf33-65326053aa9b)
-- [Náhled řešení 2](https://github.com/nvbach91/nvbach91/assets/20724910/8b08c4b2-89ae-49c5-83c0-c8ad08a7477e)
-- [Náhled řešení 2](https://github.com/nvbach91/nvbach91/assets/20724910/e0e691a1-0871-480e-b180-70f54daa1f51)
+## CSS vícesloupcový layout pomocí flexbox
+
+![img](https://jakeydocs.readthedocs.io/en/latest/_images/page-layout.png)
+```html
+<header></header>
+<div class="container">
+  <aside></aside>
+  <main><main>
+<div>
+<footer></footer>
+```
+
+```css
+.container {
+  display: flex;
+}
+aside {
+  width: 30%;
+}
+main {
+  width: 70%;
+}
+```
+
+## Cvičení - Firemní stránka
+- Nastylujte následující úvodní stránku firmy
+- Náhled: https://github.com/nvbach91/nvbach91/assets/20724910/9f6c79cb-244d-46a3-82e2-28e4077d8b5b
+- Výchozí HTML: https://github.com/nvbach91/4IZ268-2024-2025-ZS/blob/main/www/nguv03/cv03x/company/raw.html
+- Obrázky:
+  - https://github.com/nvbach91/nvbach91/assets/20724910/d0430f61-b06f-42ef-9f3e-a207d18be834
+  - https://github.com/nvbach91/nvbach91/assets/20724910/a8ad1146-4eb0-4bd4-8170-e1764783e892
+  - https://github.com/nvbach91/nvbach91/assets/20724910/3f68cddb-5283-4fbe-a2cc-f236464d9dc3
+  - https://github.com/nvbach91/nvbach91/assets/20724910/e7e240b4-382d-4b09-a62b-2ad43e03b518
+  - https://github.com/nvbach91/nvbach91/assets/20724910/b3618703-e074-4e15-b6e7-6d6a8445aa1f
+  - https://github.com/nvbach91/nvbach91/assets/20724910/c1a822e8-b0fd-4129-8018-4a2a00e7c2ad
+  - https://github.com/nvbach91/nvbach91/assets/20724910/db53f664-a901-4d81-bcae-45a26dc6e6e9
+
+
+## @media (media queries)
+- Určuje podmínku platnosti CSS pravidel - responzivní design
+- https://www.w3schools.com/css/css3_mediaqueries.asp
+- https://www.w3schools.com/cssref/css3_pr_mediaquery.asp
+```css
+@media screen and (min-width: 1024px) {
+      /* style declarations here */
+}
+
+@media print {
+     /* style declarations here */
+}
+```
+
+## Tisk
+- požadavek v semestrálce
+- stránka musí být rozumnou tisknutelnou podobu
+- nebudeme plýtvat inkoust ani papír zbytečnými prázdnými mezerami, velkými obrázky, tlustými čárami, stínem, apod...
+- postup
+  - na konci CSS souboru nadefinujeme `@media print` nebo si vytvoříme samostatný soubor a připojíme ho přes `<link rel="stylesheet" media="print" href="print.css">`
+  - tam postupně nadeklarujeme styly tak, aby se schovaly některé nepotřebné elementy
+  - případně zmenšíme font, marginy, paddingy, bordery, zrušíme barevné pozadí!
+  - nastylujeme dokument tak, aby byl dobře čitelný, podobně tak jak byste to naformátovaly ve Wordu
+
+## Responzivní design
+- Stránky reagují na různé velikosti okna
+- Desktop, tablet, mobil
+- Běžná rozlišení obrazovek v px:
+  - width: 1920, 1440, 1366, 1280, 1024, 800, 720, 640, 480, 320
+- Přístup Desktop-first
+  - začít se styly pro větší obrazovky a postupně zmenšovat pomocí media query
+```css
+.box { width: 20% }
+@media screen and (max-width: 1366px) {
+   .box { width: 25% }                
+}
+@media screen and (max-width: 1024px) {
+   .box { width: calc(100% / 3) }     
+}
+@media screen and (max-width: 800px)  {
+   .box { width: 50% }                
+}
+@media screen and (max-width: 480px)  {
+   .box { width: 100% }               
+}
+...
+```
+- Přístup Mobile-first (doporučeno)
+  - začít se styly pro menší obrazovky a postupně je zvětšovat pomocí media query
+```css
+.box { width: 100% }
+@media screen and (min-width: 480px)  {
+   .box { width: 50% }                
+}
+@media screen and (min-width: 800px)  {
+   .box { width: calc(100% / 3) }     
+}
+@media screen and (min-width: 1024px) {
+   .box { width: 25% }                
+}
+@media screen and (min-width: 1366px) {
+   .box { width: 20% }                
+}
+...
+```
+- media query se skládá z klíčového slova `@media` a podmínek, za které má platit CSS pravidla, které se v něm nachází. Např. podmínky jsou `screen` - na obrazovce, a `(min-width: 1024px)` - minimální šířka okna je 1024px, tak všechny pravidla, která se v tomto media query nachází, platí pouze když je uživatel na obrazovce s šírkou okna 1024px a více.
+- pomocí pravidel v media query a kaskádovosti CSS lze postupně přepisovat styly pro určité rozměry okna.
+- často použité CSS vlastnosti
+  - float + clear | flexbox | grid
+  - media query
+  - %
+  - calc()
+  - min-, max-
+  - contain, cover (background)
 
 
 ## Domácí úkol
-- nastylujte následující HTML dokument tak, aby byly splněny všechny dílčí požadavky, které jsou v něm uvedené, používejte `class` selektory a kombinujte je, kde to dává smysl.
-  - [HTML dokument](https://github.com/nvbach91/4IZ268-2024-2025-ZS/blob/main/www/nguv03/cv03x/homework/index.html)
-  - [náhled řešení](https://github.com/nvbach91/nvbach91/assets/20724910/a4ed5d0d-5a5e-432a-812b-8646bc37bc6a)
-- nastylujte následující HTML blog tak, aby výsledek vypadal co nejpodobněji náhledu řešení
-  - [HTML dokument](https://github.com/nvbach91/4IZ268-2024-2025-ZS/blob/main/www/nguv03/cv03x/blog/index.html)
-  - [náhled řešení 1](https://github.com/nvbach91/nvbach91/assets/20724910/61babdfa-ac8d-4bc3-ab04-824a9f059357)
-  - [náhled řešení 2](https://github.com/nvbach91/nvbach91/assets/20724910/a06d64eb-5124-4698-89d9-5104dae08891)
+- Vytvořte následující layouty:
+  - [Grid layout](https://github.com/nvbach91/nvbach91/assets/20724910/bfeca78a-ab56-49b2-9c7a-fd9d1a6e2ea8)
+  - [Page layout mobile](https://github.com/nvbach91/nvbach91/assets/20724910/73e0c4b1-dec7-4083-92ae-c01dfcfb667e)
+  - [Page layout desktop](https://github.com/nvbach91/nvbach91/assets/20724910/762be1be-8082-40b5-92c5-87169fcf19cf) (page-layout na nižším rozlišení)
+- Page layout desktop (wide screen) a mobile (narrow screen) je jedna stránka, rozložení se mění podle změny velikosti okna.
+- Můžete vycházet z výchozího HTML + CSS kódu, který je připravený k nastylování, najdete je zde:
+  - https://github.com/nvbach91/4IZ268-2024-2025-ZS/tree/master/www/nguv03/cv03x/layouts
 
 ### Termín odevzdání
 - 23:59:59 před dalším cvičením
 
 ### Způsob odevzdání
-- používejte pouze **HTML** a **CSS** (přes `<link>`)
-- vypracované stránky nahrajte na server eso.vse.cz tak, aby byly dostupné jako
-  - https://eso.vse.cz/~xname/cv03/homework/
-  - https://eso.vse.cz/~xname/cv03/blog/
-- odkaz na tyto stránky poté napište do k tomu vyhrazehéno vlákna v Issues https://github.com/nvbach91/4IZ268-2024-2025-ZS/issues
+- Vypracovaný úkol nahrajte na server eso tak, aby stránky byly dostupné přes následující odkazy (doplňte tam svůj xname) + zapište je do k tomu vyhrazeného vlákna v [Issues](https://github.com/nvbach91/4IZ268-2024-2025-ZS/issues):
+  - https://eso.vse.cz/~xname/cv03/task-grid/
+  - https://eso.vse.cz/~xname/cv03/task-page-layout/
+
+## Zadání SP1
+- Pokyny viz: https://github.com/nvbach91/4IZ268-2024-2025-ZS/wiki/P-Pokyny-SP1
+
+
