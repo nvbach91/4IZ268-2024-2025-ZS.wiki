@@ -55,7 +55,7 @@ Materiály viz menu vpravo
   - IntelliJ
   - Notepad++
 
-## Server eso.vse.cz pro publikování webových stránek a aplikací
+## Server eso.vse.cz
 - FTP klient: [WinSCP](https://winscp.net/) nebo [FileZilla](https://filezilla-project.org/)
 - Přístup možný pouze ze školní sítě nebo z VPN - návod na https://internet.vse.cz/vpn/nastaveni-vpn/
 - nastavení:
