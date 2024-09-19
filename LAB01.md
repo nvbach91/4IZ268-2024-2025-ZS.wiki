@@ -488,17 +488,17 @@ cvXX/
 ```
 
 ## Domácí úkol
-- Vytvořte HTML5 testovací stránku `/test`
+- Vytvořte HTML5 testovací stránku `/test` (nezapomeňte, že `/test/` je složka, v niž má být soubor `index.html`
   - stránka, kde jsou použity různé tagy: nadpisy různých úrovní, paragrafy, zvýraznění textu, odkazy, obrázky, tabulky, seznamy, semantické tagy, HTML entity, atd.
   - jako plnící text lze použít lorem ipsum
-- Vytvořte stránku obsahující několik článků blogu `/blog`
+- Vytvořte stránku obsahující několik článků blogu `/blog/`, včetně nadpisů
   - používejte sémantické tagy pro k tomu určené obsahy
   - jako plnící text lze použít lorem ipsum
-- Vytvořte stránku s životopisem nějaké známé osobnosti `/resume`
-  - můžete hledat informace na internetu
+- Vytvořte stránku s životopisem nějaké známé osobnosti `/resume/`
+  - můžete hledat informace o této osobě na internetu
 - Vytvořte domovskou stránku `/`
-  - zde bude navigace s odkazy na všechny 4 vytvořené stránky 
-  - tuto stejnou navigaci vložte i do ostatních stránek
+  - zde bude nadpis a navigace s odkazy na všechny 4 vytvořené stránky, včetně této
+  - tuto stejnou navigaci vložte i do ostatních stránek, tak aby odkazy fungovaly na všech stránkách
   - vyzkoušejte navigaci proklikem na všech stránkách
 - Všechny stránky zvalidujte v HTML validátoru a poté přidejte odkaz pro validaci stránky do každé stránky (viz obr. níže)
 
