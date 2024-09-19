@@ -1,6 +1,11 @@
 # Tvorba webových stránek
 - https://4iz268.github.io/cviceni/
 
+## Protokol HTTP
+- https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview
+
+![image](https://github.com/user-attachments/assets/eb0192a9-9ab0-4c3c-8fbf-2877f4ba45e1)
+
 ## HTML
 - HyperText Markup Language
 - značkovací jazyk pro tvorbu webových stránek, tj. HTML dokumentů
