@@ -19,10 +19,12 @@
 - obsah stránky anotujeme pomocí HTML značek (HTML tagů), tím mu dáváme význam a vytváříme jeho strukturu.
 
 ## Editor + Prohlížeč
-- otevřete si editor a prohlížeč vedle sebe, abyste viděli náhled vaší stránky
+- vytvořte složku a pojmenujte ji vaším `xname`
+- tuto složku otevřete v editoru zdrojového kódu
+- vedle editoru si spusťte prohlížeč, abyste viděli náhled vaší stránky
 
 ## První HTML soubor
-- v editoru si vytvořte prázdný adresář a pojmenujte jej vaším `xname` a v něm si vytvořte složku `cv01`
+- v editoru si vytvořte složku `cv01`
 - ve složce `cv01` si vytvořte soubor `index.html` (HTML soubor má příponu `.html`, zobrazení přípony souboru ve Windows si nastavte v nastavení složek)
 - `index.html` je naše domovská stránka
 - tento soubor otevřete v prohlížeči
