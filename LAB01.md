@@ -3,8 +3,13 @@
 
 ## Protokol HTTP
 - https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview
+- Způsob komunikace mezi klientem a webovým serverem pro přenos informací, souborů, dat, dokumentů na základě principu dotaz-odpověď.
+- Klient je např. webový prohlížeč, počítačový program, mobilní aplikace, ...
+- Server na internetu je např. nějaký veřejně přístupný počítač. V případě statického webu se na serveru ukládá nějaká struktura statických souborů.
+- Klient posílá dotaz (požadavek, request) na soubor (zdroj, prostředky, resource) a server ho vrátí jako odpověď (response).
+- V každém dotazu je více informací, např. URL, který určuje mimojiné umístění požadovaného souboru anebo způsob nalezení požadovaných dat - to aby server věděl, jak dotaz vyřídit
 
-![image](https://github.com/user-attachments/assets/eb0192a9-9ab0-4c3c-8fbf-2877f4ba45e1)
+![image](https://github.com/user-attachments/assets/b279cbdd-b440-4144-a1e5-48b416e63609)
 
 ## HTML
 - HyperText Markup Language
