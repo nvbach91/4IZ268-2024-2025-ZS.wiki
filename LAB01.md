@@ -7,9 +7,11 @@
 - Klient je např. webový prohlížeč, počítačový program, mobilní aplikace, ...
 - Server na internetu je např. nějaký veřejně přístupný počítač. V případě statického webu se na serveru ukládá nějaká struktura statických souborů.
 - Klient posílá dotaz (požadavek, request) na soubor (zdroj, prostředky, resource) a server ho vrátí jako odpověď (response).
-- V každém dotazu je více informací, např. URL, který určuje mimojiné umístění požadovaného souboru anebo způsob nalezení požadovaných dat - to aby server věděl, jak dotaz vyřídit
+- V každém dotazu je více informací, např. URL, který určuje mimojiné umístění požadovaného souboru anebo způsob nalezení požadovaných dat - to aby server věděl, jak dotaz vyřídit.
+- Webový prohlížeč po získání potřebných souborů začne interpretovat a webová stránka se zobrazuje a uživatel může s ní interagovat.
 
 ![image](https://github.com/user-attachments/assets/b279cbdd-b440-4144-a1e5-48b416e63609)
+
 
 ## HTML
 - HyperText Markup Language
