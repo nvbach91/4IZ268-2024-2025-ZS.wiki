@@ -32,11 +32,36 @@
 ## Doporučená struktura složek na cvičeních i na serveru eso
 ```
 \-- xname
-    \-- cv01   # LAB01
-    |-- cv02   # LAB02
-    |-- cv03   # LAB03
-    |-- cv04   # LAB04
+    \-- cv01/   # LAB01
+    |-- cv02/   # LAB02
+    |-- cv03/   # LAB03
+    |-- cv04/   # LAB04
     ...
+```
+
+## Typická struktura statického webu
+```
+\-- (kořen webu)
+    \-- about-us/
+    |   \-- index.html
+    |
+    |-- contact/
+    |   \-- index.html
+    |
+    |-- services/
+    |   \-- index.html
+    |
+    |-- assets/
+    |   \-- images/
+    |   |   \-- image.png
+    |   |
+    |   |-- css/
+    |   |   \-- styles.css
+    |   |
+    |   |-- js/
+    |   |   \-- app.js
+    |
+    |-- index.html
 ```
 
 ## Jak na hezčí odkazy (clean URL, tj. bez přípony .html)
