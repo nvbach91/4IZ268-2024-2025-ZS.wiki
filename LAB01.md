@@ -583,7 +583,7 @@ cvXX/
   - https://eso.vse.cz/~xname/cv01/book/chapter1/
   - https://eso.vse.cz/~xname/cv01/book/chapter2/
   - https://eso.vse.cz/~xname/cv01/book/chapter3/
-- Odkazy vypište do https://github.com/nvbach91/4IZ268-2024-2025-ZS/issues/
+- Odkazy vypište do k tmu vyhrazeného vlákna v https://github.com/nvbach91/4IZ268-2024-2025-ZS/issues/
 -->
 <!--
 
