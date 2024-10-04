@@ -32,12 +32,14 @@
 
 ![img](https://jakeydocs.readthedocs.io/en/latest/_images/page-layout.png)
 ```html
-<header></header>
-<div class="container">
-  <aside></aside>
-  <main><main>
-<div>
-<footer></footer>
+<body>
+  <header></header>
+  <div class="container">
+    <aside></aside>
+    <main><main>
+  <div>
+  <footer></footer>
+</body>
 ```
 
 ```css
