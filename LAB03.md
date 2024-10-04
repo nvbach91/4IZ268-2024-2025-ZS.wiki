@@ -36,8 +36,8 @@
   <header></header>
   <div class="container">
     <aside></aside>
-    <main><main>
-  <div>
+    <main></main>
+  </div>
   <footer></footer>
 </body>
 ```
