@@ -89,6 +89,23 @@ element.addEventListener('submit',    () => {});
 
 ## Formuláře a formulářová data
 - Create a registration form and use JavaScript to get user data and show it on the page
+```html
+<form id="registration-form">
+  <div class="form-row">
+    <label>E-mail</label>
+    <input type="email" name="email" placeholder="Your email">
+  </div>
+  <div class="form-row">
+    <label>Name</label>
+    <input name="name" placeholder="Your n"ame>
+  </div>
+  <div class="form-row">
+    <label>Password</label>
+    <input type="password" name="password" placeholder="Your password">
+  </div>
+  <button>Submit</button>
+</form>
+```
 
 ## Demo: todo list/pokedex
 - Create a TODO list
