@@ -107,6 +107,10 @@ element.addEventListener('submit',    () => {});
 </form>
 ```
 
+```js
+const formData = new FormData(document.querySelector('#registration-form'));
+```
+
 ## Demo: todo list/pokedex
 - Create a TODO list
   - Create new todo items with custom names
