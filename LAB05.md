@@ -216,9 +216,15 @@ consooe.log(things[2]); // { name: 'Joe' }
 
 ### Cykly
 ```js
+// classic for loop
 for (let i = 0; i < things.length; i++) {
   console.log(things[i]);
 }
+// for...of
+for (const thing of things) {
+  console.log(thing);
+}
+// forEach
 things.forEach((thing) => {
   console.log(thing);
 });
@@ -230,8 +236,8 @@ things.push(5);
 things.unshift(1);
 things.slice(0, 5);
 things.pop();
-things.map(() => {});
-things.filter(() => {});
+things.map((thing) => { });
+things.filter((thing) => { });
 ```
 
 - Práce na cvičení:
