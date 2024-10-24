@@ -3,19 +3,19 @@
 
 ## Oprava domácího úkolu (JavaScript)
 - Pokud byste chtěli dostat nějakou hodnotu současného datumu, lze využít `new Date()`
-- new Date().getFullYear()
+- `const year = new Date().getFullYear()`
 - použít jen jeden způsob deklarace funkce
 ```js
 const add = () => {}; // preferovaný
 //vs 
 function add() {}
 ```
-- nešetřit s názvy proměnných stylem S, V, ... ale area, volume, ...
+- nešetřit s názvy proměnných stylem `const S`, `const V`, ... ale `const area`, `const volume`, ...
 - nezapomenout na ukončení příkazu pomocí středníku
 - nezapomenout na vrácení výsledku z funkce pro další použití jinde (úlohy 9 a 10)
 - vždy používat === pro porovnávání hodnot
 - naformátovat kód
-- pokud funkce vrátí true/false, je možné vynechat === true
+- pokud funkce vrátí `true`/`false`, je možné vynechat `=== true`
 - názvy proměnných i funkcí v angličtině a podle doporučené konvence
 - kontrola číselných argumentů isNaN, typeof
 - `if { return ...}` pak netreba `else`
