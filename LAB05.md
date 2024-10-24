@@ -217,7 +217,7 @@ consooe.log(things[2]); // { name: 'Joe' }
 ### Cykly
 ```js
 // classic for loop
-for (let i = 0; i < things.length; i++) {
+for (let i = 0; i < things.length; i += 1) {
   console.log(things[i]);
 }
 // for...of
