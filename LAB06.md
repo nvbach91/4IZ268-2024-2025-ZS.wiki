@@ -108,7 +108,8 @@ element.addEventListener('submit',    () => {});
 ```
 
 ```js
-const formData = new FormData(document.querySelector('#registration-form'));
+const registrationForm = document.querySelector('#registration-form');
+const formData = new FormData(registrationForm);
 ```
 
 ## Demo: todo list/pokedex
