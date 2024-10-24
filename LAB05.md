@@ -12,10 +12,10 @@
     <input type="email" name="email" placeholder="Your email">
   </div>
   <div class="form-row">
-    <label>E-mail</label>
+    <label>Password</label>
     <input type="password" name="password" placeholder="Your password">
   </div>
-  <button class="submit-button">Submit</button>
+  <button>Submit</button>
 </form>
 ```
 
