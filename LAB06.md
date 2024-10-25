@@ -66,15 +66,24 @@ element.style
 ```
 
 ```js
-document.createElement('li');
+const element = document.createElement('li');
 element.classList.add('selected');
-element.addEventListener('submit', (e) => {
+element.addEventListener('click', () => {
+  // do something when the element is clicked
+});
+
+const form = document.querySelector('#my-form');
+form.addEventListener('submit', (e) => {
+  // prevent form submission
   e.preventDefault();
 });
-element.addEventListener('click', () => {
-});
-parentElement.appendChild(childElement);
-childElement.remove();
+
+// select a container where the new element will be displayed
+const parentElement = document.querySelector('#parent');
+// show the new element in the parentElement
+parentElement.append(element);
+// remove the new element
+element.remove();
 ```
 
 ### JavaScript events
