@@ -120,12 +120,13 @@ element.addEventListener('submit',    () => {});
 const registrationForm = document.querySelector('#registration-form');
 registrationForm.addEventListener('submit', () => {
   const formData = new FormData(registrationForm);
-  console.log(Object.fromEntries(formData));
+  const data = Object.fromEntries(formData);
+  console.log(data);
 });
 // {
-//   email: '',
-//   name: '',
-//   password: '',
+//   email: '...',
+//   name: '...',
+//   password: '...',
 // }
 ```
 
