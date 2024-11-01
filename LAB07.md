@@ -62,6 +62,12 @@ fetch('https://pokeapi.co/api/v2/pokemon/pikachu').then((resp) => {
     console.log(data); // tady jsou data
 });
 ```
+nebo pomocí `async/await` syntax
+```js
+const resp = await fetch('https://pokeapi.co/api/v2/pokemon/pikachu');
+const data = await resp.json();
+console.log(data); // tady jsou data
+```
 
 ## Domácí úkol
 - Znalosti a dovednosti z předchozích domácích úkolů a z účasti na cvičeních jsou nezbytné ke zvládnutí tohoto úkolu. Takže doporučuji, pokud jste neudělali ty staré úkoly, abyste je vyřešili ještě předtím, než se vrhnete do tohoto úkolu. Na druhou stranu si ale myslím, že tento úkol není až tak časově náročné, jednalo by se o 40-60 řádků kódu. Pokud jste dávali pozor na cvičení, neměli byste mít příliš velký problém.
