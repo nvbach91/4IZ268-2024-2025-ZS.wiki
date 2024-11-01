@@ -64,9 +64,11 @@ fetch('https://pokeapi.co/api/v2/pokemon/pikachu').then((resp) => {
 ```
 nebo pomocí `async/await` syntax
 ```js
-const resp = await fetch('https://pokeapi.co/api/v2/pokemon/pikachu');
-const data = await resp.json();
-console.log(data); // tady jsou data
+(async () => {
+  const resp = await fetch('https://pokeapi.co/api/v2/pokemon/pikachu');
+  const data = await resp.json();
+  console.log(data); // tady jsou data
+});
 ```
 
 ## Domácí úkol
