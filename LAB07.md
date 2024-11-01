@@ -72,7 +72,8 @@ console.log(data); // tady jsou data
 ## Domácí úkol
 - Znalosti a dovednosti z předchozích domácích úkolů a z účasti na cvičeních jsou nezbytné ke zvládnutí tohoto úkolu. Takže doporučuji, pokud jste neudělali ty staré úkoly, abyste je vyřešili ještě předtím, než se vrhnete do tohoto úkolu. Na druhou stranu si ale myslím, že tento úkol není až tak časově náročné, jednalo by se o 40-60 řádků kódu. Pokud jste dávali pozor na cvičení, neměli byste mít příliš velký problém.
 - Zadání: https://github.com/nvbach91/4IZ268-2024-2025-ZS/tree/master/www/nguv03/cv07x/homework
-- Úkol vypracujte a odevzdejte přes Pull Request ([návod](https://github.com/nvbach91/4IZ268-2024-2025-ZS/wiki/P-Postup-odevzdani-DU-pres-Pull-Request)) a také nahrajte na server eso, aby byl dostupný přes odkaz: https://eso.vse.cz/~xname/cv07/homework (doplňte svůj xname), odkaz mi napište také do Pull Requestu
+- Úkol vypracujte a odevzdejte přes Pull Request (viz [návod](https://github.com/nvbach91/4IZ268-2024-2025-ZS/wiki/P-Postup-odevzdani-DU-pres-Pull-Request)) a také nahrajte na server eso, aby byl dostupný přes odkaz: https://eso.vse.cz/~xname/cv07/homework (doplňte svůj xname), odkaz napište do Pull Requestu
+- Své řešení pošlete jednomu spolužákovi ať to otestuje, můžete ho pak tagnout ve svém Pull Requestu a přidat ho jako Reviewer, aby udělal kontrolu.
 - Termín odevzdání: 23:59:59 před dalším cvičením
 
 ## jQuery
