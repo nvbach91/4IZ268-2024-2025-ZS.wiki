@@ -11,6 +11,8 @@
 - nezapomínejte na základní věci jako const, let, závorky, středníky
 - funkce `alert()` funguje tak, že zastaví kód v místě jeho volání, takže spíše nepoužívat
 - formátování kódu, indentace, názvy proměnných
+- nepoužívat HTML `onclick`, `onsubmit` atributy
+- používat form submit namisto button click
 
 ## Obsah
 - Formuláře, události, selektory
