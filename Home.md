@@ -12,11 +12,11 @@ Materiály viz menu vpravo
 | 25.10.2024     | LAB06     |                |
 | 01.11.2024     | LAB07     |                |
 | ~~08.11.2024~~ | ~~LAB08~~ | Inovační týden |
-| 17.11.2024     | LAB09     |                |
-| 24.11.2024     | LAB10     |                |
-| 01.12.2024     | LAB11     |                |
-| 08.12.2024     | LAB12     |                |
-| 15.12.2024     | LAB13     |                |
+| 15.11.2024     | LAB09     |                |
+| 22.11.2024     | LAB10     |                |
+| 29.12.2024     | LAB11     |                |
+| 06.12.2024     | LAB12     |                |
+| 13.12.2024     | LAB13     |                |
 
 ## Obecné info
 - [Syllabus](https://insis.vse.cz/auth/katalog/syllabus.pl?predmet=197555): U studentů se předpokládají základní znalosti programování, např. Java, Python, C++, atd.
