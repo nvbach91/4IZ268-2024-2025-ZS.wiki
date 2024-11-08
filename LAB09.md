@@ -44,9 +44,9 @@ sentence1 === sentence2;
 
 const article = { title: 'Pokemons gone wild', text: 'Lorem ipsum' };
 const dom = `
-  <article>
-    <h2>${article.title}</h2>
-    <p>${article.text}</p>
+  <article class="post">
+    <h2 class="post-heading">${article.title}</h2>
+    <p class="post-paragraph">${article.text}</p>
   </article>
 `;
 ```
@@ -59,11 +59,14 @@ const dom = `
 - `for-in` loop (iterace v objektu)
 ```js
 const product = { name: 'Samsung Galaxy Smartphone', price: 10000, currency: 'CZK' };
-for (let key in product) {
-    console.log(key, product[key]);
+for (const key in product) {
+    console.log(key, ':', product[key]);
 }
+// name : Samsung Galaxy Smartphone
+// price : 10000
+// currency : CZK
 ```
-- `forEach` loop (iterace v poli, pokud nebudeme přerušovat)
+- `forEach` loop (iterace v poli, pokud chceme dojít na konec bez přerušení)
 ```js
 const numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8];
 let total = 0;
@@ -71,13 +74,14 @@ numbers.forEach((number) => {
     total += number;
 });
 ```
-- transformace položek v poli pomocí metody `Array.map`
+- transformace položek v poli pomocí metody `.map()`
 ```js
 const numbers = [1, 2, 3, 4];
 const squares = numbers.map((val) => {  
     return val * val;  
 });
-// squares: [1, 4, 9, 16]
+console.log(squares);
+// [1, 4, 9, 16]
 
 const names = ['Dave', 'John', 'Phil', 'Henry'];
 const nameItems = names.map((name) => {  
@@ -91,29 +95,33 @@ const nameItems = names.map((name) => {
 ```
 - další užitečnosti
 ```js
+// Calls a function at specified intervals
 const intervalId = setInterval(() => {
   console.log('every 1 second');  
-}, 1000); // Calls a function at specified intervals
+}, 1000);
 
+// Plan and calls a function after a specified amount of time
 const timeoutId = setTimeout(() => {
   console.log('after 1 second');
-}, 1000); // Calls a function after a specified amount of time
+}, 1000);
 
+// Stop the interval
 clearInterval(intervalId);
 
+// Cancel the planned function 
 clearTimeout(timeoutId);
 ```
 ## JavaScript good practice
-- ukládat věci z DOMu do proměnných, pokud s nimi budeme pracovat opakovaně
-- nevytvářet globální proměnné (pod scope `window`)
+- ukládat věci z DOMu do proměnných, jelikož nimi budeme pracovat opakovaně, je zbytečné je znovu vybírat
+- nevytvářet globální proměnné pod scope `window`
 - nepoužívat `==` (`!=`) ale `===` (`!==`), 
-- inicializovat proměnné
+- proměnné inicializovat přímo v místě deklarace
 - nemodifikovat DOM opakovaně (v cyklu)
 
 ## Knihovny pro JavaScript
 - import knihovny - na pořadí záleží, pokud knihovna je závislá na jiné
-- používat zminifikovanou verzi
-- populární knihovny nestahovat k sobě ale používat CDN hosting
+- importovat minifikovanou verzi
+- knihovny nestahovat k sobě ale používat CDN hosting
 ```html
 <!DOCTYPE html>
 <html>
@@ -136,7 +144,7 @@ clearTimeout(timeoutId);
 ## JSON
 - JavaScript Object Notation
 - Datový formát / Syntaxe pro ukládání a výměnu dat
-  - Kolekce klíč-hodnota dvojic - objekt
+  - Kolekce klíč-hodnota dvojic - jako JS objekt
   - Uspořádaný seznam hodnot - pole
 - příklad objektu:
 ```js
@@ -192,49 +200,79 @@ try {
    }
 ]
 ```
-- jak je dostat ze sevrveru a jak je poslat na server? pomocí AJAX
+- jak je dostat ze serveru a jak je poslat na server? pomocí AJAX
+- zkusíme knihovnu `axios`
 ```js
-$.getJSON('https://jsonplaceholder.typicode.com/users').done((resp) => {
-  console.log(resp);
-});
-$.ajax({ 
-  url: 'https://jsonplaceholder.typicode.com/users',
-  method: 'GET',
-  dataType: 'json',
-}).done((resp) => {
-  console.log(resp);
-});
+(async () => {
+  try {
+    const resp = await axios.get('https://jsonplaceholder.typicode.com/users');
+    console.log(resp.data);
+  } catch (err) {
+    console.error(err);
+  }
+})();
+
+(async () => {
+  try {
+    const resp = await axios.get('https://jsonplaceholder.typicode.com/posts');
+    console.log(resp.data);
+  } catch (err) {
+    console.error(err);
+  }
+})();
 ```
 
 ## AJAX
 - konvenční webová stránka komunikuje se serverem **synchronním způsobem**, tj. uživatel vyplní formulář, **pošle ho a je přesměrován** na jinou stránku s novými informacemi ze serveru
-- s **AJAX**em: data se posílají **v pozadí** pomocí JavaScriptu a podle výsledku se stránka aktualizuje za běhu, žádné přesměrovávání - pak se jedná o tzv. **Single Page (AJAX) Aplikace**
-- usecase: Uživatel může pokračovat v práci zatímco program **načítá data v pozadí**
+- s **AJAX** se data posílají **v pozadí** pomocí JavaScript Request/Response (XHR) a podle výsledku se stránka aktualizuje (změní se DOM), žádné přesměrovávání - pak se jedná o tzv. **Single Page (AJAX) Aplikace**
+- Uživatel může pokračovat v práci zatímco program **načítá data v pozadí**
 - pomocí AJAX můžeme
-  - aktualizovat obsah stránky - bez reloadu stránky
+  - aktualizovat/změnit obsah stránky - bez reloadu stránky
   - načítat data ze serveru - bez reloadu stránky
   - posílat data na server - bez reloadu stránky
-- to vše běží na pozadí - tj. můžeme vytvářet asynchronní webové aplikace
-- AJAX je kombinace HTML, CSS, JavaScript, DOM, XHR, JSON, XML, …
-- doporučeným datovým formátem pro přenos  je právě JSON
-- browsery mají zabudovaný objekt **XMLHttpRequest** pro asynchronní komunikace s externími servery. Nebo lze použít knihovny třetích stran
+- to vše běží na pozadí - tj. vytváříme tím asynchronní webové aplikace
+- AJAX je kombinace technik pro načítání dat a jejich zobrazení, pomocí HTML, CSS, JavaScript, DOM, XHR, JSON, XML, ...
+- doporučený datový formáte pro přenos je právě JSON
+- browsery mají zabudovaný objekt **XMLHttpRequest** (XHR) pro asynchronní komunikace s API servery - volání HTTP požadavků, nebo lze použít knihovny třetích stran (axios, jQuery, fetch)
 - příklad volání klasické:
 ```js
 // built-in object for HTTP Requests GET
-var xhr = new XMLHttpRequest();
-var url = 'https://jsonplaceholder.typicode.com/posts';
+const xhr = new XMLHttpRequest();
+const url = 'https://jsonplaceholder.typicode.com/posts';
 xhr.open('GET', url);
-xhr.addEventListener('load', function () {  // callback
-  var data = JSON.parse(xhr.responseText);
+xhr.addEventListener('load', () => {  // callback
+  const data = JSON.parse(xhr.responseText);
 });
-xhr.addEventListener('error', function (e) {  // callback
+xhr.addEventListener('error', (e) => {  // callback
   console.error('XHR error', e);
 });
 xhr.send();
 ```
+- příklad volání v axios
+```js
+// async/await syntax
+(async () => {
+  try {
+    const resp = await axios.get('https://jsonplaceholder.typicode.com/users');
+    console.log(resp.data);
+  } catch (err) {
+    console.error(err);
+  }
+  // CRUD operace
+  // axios.post, axios.get, axios.put, axios.delete
+})();
+
+// promise syntax
+axios.get('https://jsonplaceholder.typicode.com/users').then((resp) => {
+  console.log(resp.data);
+}).catch((err) => {
+  console.error(err):
+});
+```
+<!--
 - příklad volání v jQuery:
 ```js
-// callback style
+// callback syntax
 $.ajax({
   method: 'GET', // or POST, DELETE, OPTIONS ...
   url: 'https://jsonplaceholder.typicode.com/posts',
@@ -242,20 +280,25 @@ $.ajax({
   error: (error) => {...},
 });
 
-// Promise style - recommended!
-$.ajax({...})                    // $.get({...}) OR $.post({...}) 
-  .done((resp) => {...})
-  .fail((resp) => {...})
-  .always((resp) => {...})
-  .then((resp) => {...});
+// Promise syntax!
+$.ajax({...}).done((resp) => {
+  //
+}).fail((resp) => {
+  //
+}).always((resp) => {
+  //
+}).then((resp) => {
+  //
+});
 ```
+-->
 
 - vyvarujte se callback hell
 
 ![image](https://user-images.githubusercontent.com/20724910/70324922-100d6980-1831-11ea-9021-bd490b21dd95.png)
 
 ```js
-// callback hell example - avoid it using promises 
+// callback hell example - avoid it using promises or async/await
 load('/abc', (abcResp) => {
     load('/def', (defResp) => {
         load('/ghi', (ghiResp) => {
@@ -270,6 +313,7 @@ load('/abc', (abcResp) => {
     });
 });
 
+// kazdy resp je dostupny pouze v ramci sveho scopu
 load('/abc').then((abcResp) => {
 
     return load('/def');
@@ -289,22 +333,41 @@ load('/abc').then((abcResp) => {
 
     console.log(...);
 });
+
+// vsechny resp jsou dostupne ve scopu
+(async () => {
+  const abcResp = await load('/abc');
+  const defResp = await load('/def');
+  const ghiResp = await load('/ghi');
+  const jklResp = await load('/jkl');
+  const mnoResp = await load('/mno');
+  const pqrResp = await load('/pqr');
+  console.log(...);
+})();
 ```
 
-## Promise
-- co je to Promise? - objekt reprezentující eventuální ukončení / selhání asynchronní operace včetně její výsledky. - cit. MDN
+## Promise, async/await
+- Promise je objekt reprezentující eventuální ukončení / selhání asynchronní operace včetně její výsledky
 ```js
-$.ajax({...}) // vrací Promise - thenable
-$.get({...})  // vrací Promise - thenable
-$.post({...}) // vrací Promise - thenable
+axios.post(...)    // vrací Promise - thenable - lze volat .then()
+axios.get(...)     // vrací Promise - thenable - lze volat .then()
+axios.put(...)     // vrací Promise - thenable - lze volat .then()
+axios.delete(...)  // vrací Promise - thenable - lze volat .then()
 ```
 - dostaneme objekt, na kterém lze volat metodu then(callback), jejíž callback se zavolá při ukončení asynchronní operace, podobně jako v případě eventListeneru
 ```js
-$.ajax({...}).then((response) => { 
-  doSomethingWith(response);
+// pomoci promise syntax
+axios.get(...).then((resp) => { 
+  doSomethingWith(resp);
 });
+// nebo pomoci async/await syntax
+(async () => {
+  const resp = await axios.get(...);
+  doSomethingWith(resp);
+})();
 ```
-- Promise nám umožňuje lépe kontrolovat asynchronní kód, abychom neupadli do tzv. Callback Hellu.
+- Promise nebo async/await nám umožňuje lépe kontrolovat asynchronní kód
+<!--
 - Na jQuery Promise objektu obvykle zavoláme metody `done`, `fail` a `always`
 ```js
 $.ajax({...})  
@@ -331,6 +394,20 @@ $.when(
 ).then(() => {
   console.log('All promises have resolved');
 });
+```
+-->
+- paralelní volání HTTP požadavků v axios
+```js
+(async () => {
+  const responses = await Promise.all([
+    axios.get(...),
+    axios.get(...),
+    axios.get(...),
+  ]);
+  responses.forEach((resp) => {
+    console.log(resp.data):
+  });
+})():
 ```
 
 ## Wireframe aplikace
