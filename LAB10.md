@@ -33,14 +33,14 @@
 - co použít záleží na specifikaci serveru
 
 ## Procvičování AJAX GET
-- napište AJAX příkaz pro stažení údajů o libovolném pokemonu z https://pokeapi.co a vypište na stránku jejich ID, jméno, typ, hmotnost, a výšku
-- napište AJAX příkaz pro stažení údajů o uživatelích z https://jsonplaceholder.typicode.com a vypište jejich jména a email na stránku do uspořádaného seznamu
-- napište AJAX příkaz pro stažení údajů o uživatelích z https://reqres.in a vypište jejich jména a email na stránku do uspořádaného seznamu. Tento endpoint vrací data v určitém počtu výsledků (tzv. stránkování). Vytvořte navigační tlačítka (předchozí, následující) pro toto stránkování, tj. aktualizujte seznam uživatelů po kliknutí na stránkování.
+- napište funkci s AJAX příkazem pro (GET) stažení údajů o libovolném pokemonu z https://pokeapi.co a vypište na stránku jejich ID, jméno, typ, hmotnost, a výšku
+- napište funkci s AJAX příkazem pro (GET) stažení údajů o uživatelích z https://jsonplaceholder.typicode.com a vypište jejich jména a email na stránku do uspořádaného seznamu
+- napište funkci s AJAX příkazem pro (GET) stažení údajů o uživatelích z https://reqres.in a vypište jejich jména a email na stránku do uspořádaného seznamu. Tento endpoint vrací data v určitém počtu výsledků (tzv. stránkování). Vytvořte navigační tlačítka (předchozí, následující) pro toto stránkování, tj. aktualizujte seznam uživatelů po kliknutí na stránkování.
 
 ## Procvičování AJAX POST, PUT, DELETE
-- napište AJAX příkaz pro vytvoření nového uživatele na serveru https://jsonplaceholder.typicode.com a poté zjistěte, že se změna opravdu nastala voláním AJAX GET požadavku na tentýž zdroj
-- napište AJAX příkaz pro změnu údaje jednoho uživatele na serveru https://jsonplaceholder.typicode.com a poté zjistěte, že se změna opravdu nastala voláním AJAX GET požadavku na tentýž zdroj
-- napište AJAX příkaz pro výmaz jednoho uživatele na serveru https://jsonplaceholder.typicode.com a poté zjistěte, že se změna opravdu nastala voláním AJAX GET požadavku na tentýž zdroj
+- napište funkci s AJAX příkazem (POST) pro vytvoření nového uživatele na serveru https://jsonplaceholder.typicode.com
+- napište funkci s AJAX příkazem (PUT) pro změnu údaje jednoho uživatele na serveru https://jsonplaceholder.typicode.com a poté zjistěte, že se změna opravdu nastala voláním AJAX GET požadavku na tentýž zdroj
+- napište funkci s AJAX příkazem (DELETE) pro výmaz jednoho uživatele na serveru https://jsonplaceholder.typicode.com a poté zjistěte, že se změna opravdu nastala voláním AJAX GET požadavku na tentýž zdroj
 
 ## Pravidlo pro volání AJAX ve webových aplikacích
 - pokud voláte AJAX požadavek někam na server, je potřeba uživateli zobrazit nějaký `spinner/loader` buď přes celou obrazovku nebo lépe na nějakém určeném místě, aby uživatel mohl dále prohlížet stránku (samozřejmě je potřeba ošetřit opětovné pokusy od uživatele)
