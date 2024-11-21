@@ -52,7 +52,7 @@ button.addEventListener('click', () => {
     console.log('Clicked');
 });
 
-// jQuery
+// jQuery - selecting element and adding event listener
 $('#my-button').click(() => {
     console.log('Clicked');
 });
