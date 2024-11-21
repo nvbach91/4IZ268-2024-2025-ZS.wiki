@@ -1,18 +1,67 @@
+- motivation
+
+![image](https://github.com/user-attachments/assets/d88bd790-91ec-4d03-be6e-1066c47af857)
+
+- official docs
+https://learn.jquery.com/
+
 - start
 ```html
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.slim.min.js" defer></script>
 ```
 ```js
-$(document).ready(() => {
+const init = () => {
   // initialize app
   // start scripting
-  const someLocalVariable;
+  const someLocalVariable = 0;
+  // do stuff with the DOM
+  // call some ajax requests...
+};
+$(document).ready(init);
+```
+- differences compared to modern JS
+```js
+const articleHeadingText = 'Article Heading';
+const articleParagraphText = 'Article text lorem ipsum';
+const imageSrc = 'https://some.image.com/image.jpg';
+const imageAlt = 'Some image';
+
+// modern JS - creating elements in a structure
+const articleElement = document.createElement('article');
+const articleHeading = document.createElement('h3');
+articleHeading.textContent = articleHeadingText;
+const articleParagraph = document.createElement('p');
+articleParagraph.textContent = articleParagraphText;
+const imageElement = document.createElement('img');
+imageElement.src = imageSrc;
+imageElement.alt = imageAlt;
+imageContainer.append(imageElement);
+
+// jQuery - creating elements in a structure
+const article = $(`
+    <article>
+        <h3>${articleHeadingText}</h3>
+        <p>${articleParagraphText}</p>
+        <img src="${imageSrc}" alt="${alt}">
+    </article>
+`);
+
+// modern JS - selecting element and adding event listener
+const button = document.querySelector('#my-button');
+button.addEventListener('click', () => {
+    console.log('Clicked');
+});
+
+// jQuery
+$('#my-button').click(() => {
+    console.log('Clicked');
 });
 ```
+
 - select, create, insert
 ```js
 // selecting elements matching a CSS selector
-const selectedElement = $('#my-element');       // returns a jQuery collection of elements
+const selectedElement = $('#my-element');     // returns a jQuery collection of elements
 selectedElement.text('Some text');            // insert text content
 selectedElement.html('<div>some HTML</div>'); // insert HTML content
 
