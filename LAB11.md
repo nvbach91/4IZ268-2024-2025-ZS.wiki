@@ -14,23 +14,24 @@
 - Řešení https://github.com/nvbach91/4IZ268-2024-2025-ZS/tree/master/www/nguv03/cv11x
 
 ## Bootstrap
+- https://getbootstrap.com
 ```html
 <!-- Always use a CDN for external libraries! i.e. https://cdnjs.com/ -->
 <!-- The usage of CDN will help reduce net traffic thanks to browser cache -->
-<link rel="stylesheet" href="https://.../4.1.3/bootstrap.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-<script src="https://.../jquery-3.3.1.slim.min.js"></script>
-<script src="https://.../popper.min.js"></script>
-<script src="https://.../4.1.3/js/bootstrap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 ```
-- Výchozí templaty https://getbootstrap.com/docs/4.1/examples/ 
-- Theme templaty https://bootswatch.com/
-- Buttons https://www.w3schools.com/bootstrap4/bootstrap_ref_js_button.asp
-- Carousel https://www.w3schools.com/bootstrap4/bootstrap_ref_js_carousel.asp
-- Dropdown https://www.w3schools.com/bootstrap4/bootstrap_ref_js_dropdown.asp
-- Modal https://www.w3schools.com/bootstrap4/bootstrap_ref_js_modal.asp
-- Popover https://www.w3schools.com/bootstrap4/bootstrap_ref_js_popover.asp
-- Tabs https://www.w3schools.com/bootstrap4/bootstrap_ref_js_tab.asp 
+- Šablony
+  - Výchozí templaty https://getbootstrap.com/docs/5.3/examples/ 
+  - Theme templaty https://bootswatch.com/
+- Komponenty
+  - Buttons https://www.w3schools.com/bootstrap4/bootstrap_ref_js_button.asp
+  - Carousel https://www.w3schools.com/bootstrap4/bootstrap_ref_js_carousel.asp
+  - Dropdown https://www.w3schools.com/bootstrap4/bootstrap_ref_js_dropdown.asp
+  - Modal https://www.w3schools.com/bootstrap4/bootstrap_ref_js_modal.asp
+  - Popover https://www.w3schools.com/bootstrap4/bootstrap_ref_js_popover.asp
+  - Tabs https://www.w3schools.com/bootstrap4/bootstrap_ref_js_tab.asp 
 
 ## Chart.js - vizualizace dat
 - kreslí do canvas a SVG
