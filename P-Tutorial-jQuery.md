@@ -2,7 +2,7 @@
 
 ![image](https://github.com/user-attachments/assets/d88bd790-91ec-4d03-be6e-1066c47af857)
 
-- official docs
+- official docs & tutorials
 https://learn.jquery.com/
 
 - start
@@ -243,6 +243,11 @@ list.on('click', 'li', function () {
   $(this).text('Why did you click this <li>?!');
 });
 ```
+
+- official docs & tutorials
+  - https://learn.jquery.com/
+  - https://www.tutorialspoint.com/jquery
+
 <!--
 - AJAX wrappers nad promises
 ```js
