@@ -201,9 +201,18 @@ try {
 ]
 ```
 - jak je dostat ze serveru a jak je poslat na server? pomocí AJAX
-- zkusíme knihovnu `axios`
+- zkusíme `fetch()` a knihovnu `axios`
 ```js
 (async () => {
+  // using fetch
+  try {
+    const resp = await fetch('https://jsonplaceholder.typicode.com/users');
+    const data = await resp.json();
+    console.log(data);
+  } catch (err) {
+    console.error(err);
+  }
+  // using axios
   try {
     const resp = await axios.get('https://jsonplaceholder.typicode.com/users');
     console.log(resp.data);
@@ -213,6 +222,15 @@ try {
 })();
 
 (async () => {
+  // using fetch
+  try {
+    const resp = await fetch('https://jsonplaceholder.typicode.com/posts');
+    const data = await resp.json();
+    console.log(data);
+  } catch (err) {
+    console.error(err);
+  }
+  // using axios
   try {
     const resp = await axios.get('https://jsonplaceholder.typicode.com/posts');
     console.log(resp.data);
