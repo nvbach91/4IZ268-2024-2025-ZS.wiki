@@ -72,13 +72,15 @@
 - vypracovaný úkol nahrajte na server eso.vse.cz, aby byl dostupný přes odkaz https://eso.vse.cz/~xname/cv10/homework, tento odkaz napište do Pull Requestu
 - kód odevzdejte přes Pull Request - [návod](https://github.com/nvbach91/4IZ268-2024-2025-ZS/wiki/P-Postup-odevzdani-DU-pres-Pull-Request)
 
+<!--
 ## HTML5 Browser API
 - https://github.com/4iz268/cviceni/tree/master/12-api/
 
-## Bootstrap demo
-- https://getbootstrap.com/docs/4.4/getting-started/introduction/
+## Bootstrap
+- https://getbootstrap.com/docs/versions/
+-->
 
-## Pokyny k odevzdání SP2
+## Pokyny k SP2
 - https://github.com/nvbach91/4IZ268-2024-2025-ZS/wiki/P-Pokyny-SP2
 
 ## Další příklady API
