@@ -45,7 +45,7 @@
 ## Pravidlo pro volání AJAX ve webových aplikacích
 - pokud voláte AJAX požadavek někam na server, je potřeba uživateli zobrazit nějaký `spinner/loader` buď přes celou obrazovku nebo lépe na nějakém určeném místě, aby uživatel mohl dále prohlížet stránku (samozřejmě je potřeba ošetřit opětovné pokusy od uživatele)
 - po skončení volání, tj. v momentě kdy dostanete odpověď, `spinner/loader` zase schováte
-- příklad spinneru v CSS najdete zde: https://github.com/nvbach91/4IZ268-2024-2025-ZS/wiki/LAB05
+- příklad spinneru v CSS najdete zde: https://github.com/nvbach91/4IZ268-2024-2025-ZS/wiki/LAB04
 
 ## Problém s CORS policy
 - Cross-Origin Resource Sharing (CORS) je způsob jak zpřístupnit vybraná data z vybraných zdrojů tzv. originu.
