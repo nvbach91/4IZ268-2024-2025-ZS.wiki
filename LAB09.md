@@ -367,22 +367,22 @@ load('/abc').then((abcResp) => {
 ## Promise, async/await
 - Promise je objekt reprezentující eventuální ukončení / selhání asynchronní operace včetně její výsledky
 ```js
-axios.post(...)    // vrací Promise - thenable - lze volat .then() nebo await
-axios.get(...)     // vrací Promise - thenable - lze volat .then() nebo await
-axios.put(...)     // vrací Promise - thenable - lze volat .then() nebo await
-axios.delete(...)  // vrací Promise - thenable - lze volat .then() nebo await
+axios.post(...)    // vrací Promise - thenable - lze volat .then() nebo s async/await
+axios.get(...)     // vrací Promise - thenable - lze volat .then() nebo s async/await
+axios.put(...)     // vrací Promise - thenable - lze volat .then() nebo s async/await
+axios.delete(...)  // vrací Promise - thenable - lze volat .then() nebo s async/await
 ```
 - dostaneme objekt, na kterém lze volat metodu `.then(callback)` (nebo dát do `async/await`), jejíž callback se zavolá při ukončení asynchronní operace, podobně jako v případě event listeneru
 ```js
-// pomoci promise syntax
-axios.get(...).then((resp) => { 
-  doSomethingWith(resp);
-});
-// nebo pomoci async/await syntax
+// pomoci async/await syntax
 (async () => {
   const resp = await axios.get(...);
-  doSomethingWith(resp);
+  doSomethingWith(resp.data);
 })();
+// pomoci promise syntax
+axios.get(...).then((resp) => { 
+  doSomethingWith(resp.data);
+});
 ```
 - Promise nebo async/await nám umožňuje lépe kontrolovat asynchronní kód
 <!--
