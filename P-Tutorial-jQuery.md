@@ -243,6 +243,7 @@ list.on('click', 'li', function () {
   $(this).text('Why did you click this <li>?!');
 });
 ```
+<!--
 - AJAX wrappers nad promises
 ```js
 const createStudent = (studentData) => {
@@ -264,3 +265,4 @@ studentForm.on('submit', (e) => {
   });
 });
 ```
+-->
