@@ -155,7 +155,7 @@ if ('geolocation' in navigator) {
   navigator.geolocation.getCurrentPosition(function(position) {
     const latitude = position.coords.latitude;
     const longitude = position.coords.longitude;
-    $("#map").geomap({
+    $('#map-container').geomap({
       center: [ longitude, latitude ],
       zoom: 15
     });
@@ -212,11 +212,11 @@ items.forEach((item) => {
 console.log(books); // { "1": "Harry Potter and the Philosopher's stone", "2": "Harry Potter and the Chamber of Secrets" }
 localStorage.setItem('books', JSON.stringify(books));
 
-delete books["1"];
+delete books['1'];
 console.log(books); // { "2": "Harry Potter and the Chamber of Secrets" }
 localStorage.setItem('books', JSON.stringify(books));
 
-delete books["2"];
+delete books['2'];
 console.log(books); // {}
 localStorage.setItem('books', JSON.stringify(books));
 ```
