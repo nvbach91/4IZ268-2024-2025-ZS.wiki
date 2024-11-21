@@ -2,11 +2,10 @@
 - https://4iz268.github.io/cviceni/
 
 ## Obsah
+- jQuery tutorial
 - REST API
-- Procvičování AJAX
+- Procvičování AJAX s `axios`
 - OAuth
-- HTML5 Browser API
-- Bootstrap demo
 - Pokyny k odevzdání SP2
 - domácí úkol
 
@@ -71,14 +70,6 @@
 - termín odevzdání do 31.12. 23:59:59
 - vypracovaný úkol nahrajte na server eso.vse.cz, aby byl dostupný přes odkaz https://eso.vse.cz/~xname/cv10/homework, tento odkaz napište do Pull Requestu
 - kód odevzdejte přes Pull Request - [návod](https://github.com/nvbach91/4IZ268-2024-2025-ZS/wiki/P-Postup-odevzdani-DU-pres-Pull-Request)
-
-<!--
-## HTML5 Browser API
-- https://github.com/4iz268/cviceni/tree/master/12-api/
-
-## Bootstrap
-- https://getbootstrap.com/docs/versions/
--->
 
 ## Pokyny k SP2
 - https://github.com/nvbach91/4IZ268-2024-2025-ZS/wiki/P-Pokyny-SP2
