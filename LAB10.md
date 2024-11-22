@@ -9,6 +9,9 @@
 - Pokyny k odevzdání SP2
 - domácí úkol
 
+## jQuery tutorial
+https://github.com/nvbach91/4IZ268-2024-2025-ZS/wiki/P-Tutorial-jQuery
+
 ## Využití externích zdrojů REST API
 - jsou to servery, kam lze dotazovat na zdroje nebo posílat data z klienta
 - protokol HTTPS
