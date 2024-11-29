@@ -28,7 +28,7 @@
 - Komponenty
   - Button https://www.w3schools.com/bootstrap5/bootstrap_buttons.php
   - Carousel https://www.w3schools.com/bootstrap5/bootstrap_carousel.php
-  - Dropdown https://www.w3schools.com/bootstrap5/bootstrap_dropdown.php
+  - Dropdown https://www.w3schools.com/bootstrap5/bootstrap_dropdowns.php
   - Modal https://www.w3schools.com/bootstrap5/bootstrap_modal.php
   - Popover https://www.w3schools.com/bootstrap5/bootstrap_popover.php
   - Tabs https://www.w3schools.com/bootstrap5/bootstrap_tab.php
