@@ -26,12 +26,12 @@
   - Výchozí templaty https://getbootstrap.com/docs/5.3/examples/ 
   - Theme templaty https://bootswatch.com/
 - Komponenty
-  - Buttons https://www.w3schools.com/bootstrap4/bootstrap_ref_js_button.asp
-  - Carousel https://www.w3schools.com/bootstrap4/bootstrap_ref_js_carousel.asp
-  - Dropdown https://www.w3schools.com/bootstrap4/bootstrap_ref_js_dropdown.asp
-  - Modal https://www.w3schools.com/bootstrap4/bootstrap_ref_js_modal.asp
-  - Popover https://www.w3schools.com/bootstrap4/bootstrap_ref_js_popover.asp
-  - Tabs https://www.w3schools.com/bootstrap4/bootstrap_ref_js_tab.asp 
+  - Button https://www.w3schools.com/bootstrap5/bootstrap_buttons.php
+  - Carousel https://www.w3schools.com/bootstrap5/bootstrap_carousel.php
+  - Dropdown https://www.w3schools.com/bootstrap5/bootstrap_dropdown.php
+  - Modal https://www.w3schools.com/bootstrap5/bootstrap_modal.php
+  - Popover https://www.w3schools.com/bootstrap5/bootstrap_popover.php
+  - Tabs https://www.w3schools.com/bootstrap5/bootstrap_tab.php
 
 ## Chart.js - vizualizace dat
 - kreslí do canvas a SVG
