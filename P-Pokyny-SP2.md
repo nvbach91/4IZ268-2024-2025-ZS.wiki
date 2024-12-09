@@ -2,7 +2,7 @@
 - https://4iz268.github.io/zakonceni/aplikace/
 
 ## Návrh SP2
-- Návrh SP2 se odevzdává přes **https://forms.gle/eqMSrYfLGGQmTH9K9** do konce 12. výukového týdne
+- Návrh SP2 se odevzdává přes **https://forms.gle/eqMSrYfLGGQmTH9K9** do konce 12. výukového týdne (neděle)
 <!-- - Návrh ukládejte i u sebe v PC pro případ, že se neodešle správně.-->
 - Návrh musí být schválený před zahájením prací s SP2, stav schválení najdete v sekci Issues.
 
