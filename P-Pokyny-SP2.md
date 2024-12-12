@@ -52,6 +52,9 @@ $(document).ready(() => { /*...*/ });
 ![img](https://user-images.githubusercontent.com/20724910/72159973-ced32100-33bd-11ea-895d-3acbe92cd831.png)
 
 ## P.S.: Příklady REST API
+
+https://github.com/public-apis/public-apis
+
 - https://www.themoviedb.org/
 - https://developers.pipedrive.com/
 - http://www.omdbapi.com/
