@@ -84,7 +84,6 @@ https://github.com/public-apis/public-apis
 - https://developers.google.com/youtube/v3
 - https://developers.giphy.com/docs/api
 - http://open-notify.org/
-- https://svatky.adresa.info/
 - https://free.currencyconverterapi.com/
 - https://developer.edamam.com/edamam-docs-recipe-api
 - https://developer.twitter.com/en/docs/twitter-api
