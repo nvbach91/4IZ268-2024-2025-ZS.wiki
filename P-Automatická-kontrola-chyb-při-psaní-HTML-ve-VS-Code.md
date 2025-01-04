@@ -26,7 +26,8 @@
   "id-class-ad-disabled": true,
   "id-unique": true,
   "href-abs-or-rel": false,
-  "html-lang-require": true
+  "html-lang-require": true,
+  "space-tab-mixed-disabled": "space"
 }
 ```
 - poté automatická kontrola chyb začne fungovat
